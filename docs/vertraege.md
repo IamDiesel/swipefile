@@ -1,6 +1,6 @@
 # Verträge: Abgleich und Verlauf
 
-BrainManager führt je Vertrag **einen** Eintrag, auch wenn dazu zwanzig Schreiben im Archiv
+swipefile führt je Vertrag **einen** Eintrag, auch wenn dazu zwanzig Schreiben im Archiv
 liegen. Jedes Schreiben wird einmal gelesen, einem Vertrag zugeordnet und im Verlauf dieses
 Vertrags festgehalten.
 

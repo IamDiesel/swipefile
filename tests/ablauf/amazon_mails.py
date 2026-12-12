@@ -8,8 +8,8 @@ import os, sys, json, time, subprocess
 sys.path.insert(0, str(umgebung.ROOT)); sys.path.insert(0, str(umgebung.ROOT / "tests"))
 from test_mail import mail
 from fastapi.testclient import TestClient
-from brainmanager import api
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core.db import connect
 ok = 0
 def check(cond, label):
     global ok
@@ -30,7 +30,7 @@ class FakeMail:
     def sync(self, known=frozenset()): return []
     def fetch_from(self, senders, since, before, known=frozenset(), limit=600):
         calls.append((senders, since, before)); time.sleep(0.5)
-        from brainmanager.modules.mail.imap import parse_message
+        from swipefile.modules.mail.imap import parse_message
         e = parse_message(ORDER, "imap-test/INBOX/1/41", "Test"); e.meta["nur_archiv"] = "ja"
         return ([] if e.external_id in known else [e]), {}
 api.modules["mail"] = FakeMail()

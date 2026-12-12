@@ -1,6 +1,6 @@
 from datetime import date
 
-from brainmanager.core import datum
+from swipefile.core import datum
 
 
 def test_one_reader_for_every_way_dates_are_written():

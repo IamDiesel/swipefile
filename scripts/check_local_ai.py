@@ -5,8 +5,8 @@ Aufruf im Projektordner:  .venv\\Scripts\\python scripts\\check_local_ai.py
 
 import time
 
-from brainmanager.ai.ollama import OllamaProvider
-from brainmanager.config import Settings
+from swipefile.ai.ollama import OllamaProvider
+from swipefile.config import Settings
 
 BRIEF = """Stadtwerke Musterstadt GmbH, Postfach 12 34, 12345 Musterstadt
 Musterstadt, 12.11.2026

@@ -4,11 +4,11 @@ import io
 from datetime import date, datetime
 from email.message import EmailMessage
 
-from brainmanager.core import anhaenge, archiv
-from brainmanager.core.models import Attachment, Retry
-from brainmanager.modules.mail import imap
-from brainmanager.modules.mail.imap import MailConfig, attachments_of, fetch_new, parse_message
-from brainmanager.modules.mail.module import Plugin
+from swipefile.core import anhaenge, archiv
+from swipefile.core.models import Attachment, Retry
+from swipefile.modules.mail import imap
+from swipefile.modules.mail.imap import MailConfig, attachments_of, fetch_new, parse_message
+from swipefile.modules.mail.module import Plugin
 
 CONFIG = MailConfig(host="imap.example.org", port=993, user="ich@example.org", password="x",
                     folder="INBOX", days=14, limit=5)

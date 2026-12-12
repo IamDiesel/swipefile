@@ -2,10 +2,10 @@
 
 import sys
 
-from brainmanager.ai.ollama import OllamaProvider
-from brainmanager.config import Settings
-from brainmanager.core.db import connect
-from brainmanager.core.search import search
+from swipefile.ai.ollama import OllamaProvider
+from swipefile.config import Settings
+from swipefile.core.db import connect
+from swipefile.core.search import search
 
 
 def main() -> None:

@@ -1,7 +1,7 @@
 import os
 import time
 
-from brainmanager.core import sicherung
+from swipefile.core import sicherung
 
 
 def test_names_and_pruning(tmp_path, monkeypatch):

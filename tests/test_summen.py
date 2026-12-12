@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from brainmanager.core import summen
+from swipefile.core import summen
 
 TODAY = date(2026, 12, 2)
 

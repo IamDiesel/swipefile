@@ -11,13 +11,13 @@ import argparse
 import time
 from pathlib import Path
 
-from brainmanager.ai.ollama import OllamaProvider
-from brainmanager.ai.router import AIRouter
-from brainmanager.config import Settings
-from brainmanager.core import absender
-from brainmanager.core.db import connect, ensure_schema
-from brainmanager.modules.briefe import indexer
-from brainmanager.modules.briefe.paperless import PaperlessClient, list_documents
+from swipefile.ai.ollama import OllamaProvider
+from swipefile.ai.router import AIRouter
+from swipefile.config import Settings
+from swipefile.core import absender
+from swipefile.core.db import connect, ensure_schema
+from swipefile.modules.briefe import indexer
+from swipefile.modules.briefe.paperless import PaperlessClient, list_documents
 
 
 def main() -> None:

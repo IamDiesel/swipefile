@@ -7,9 +7,9 @@ from tests.hilfen import umgebung
 umgebung.einrichten("ki_veraltet")
 umgebung.datenbank()
 from fastapi.testclient import TestClient
-from brainmanager import api, api_schlange
-from brainmanager.core import aufgaben, einstellungen, kischlange
-from brainmanager.core.db import connect
+from swipefile import api, api_schlange
+from swipefile.core import aufgaben, einstellungen, kischlange
+from swipefile.core.db import connect
 api._prepare_all = lambda: None; api._mail_due = lambda: False; api.api_sicherung._backup_due = lambda: False
 api.app.dependency_overrides[api.login] = lambda: "test"
 api_schlange._ki_kick = lambda: None

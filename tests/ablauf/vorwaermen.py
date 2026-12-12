@@ -7,8 +7,8 @@ from tests.hilfen import umgebung
 umgebung.einrichten("vorwaermen")
 umgebung.datenbank()
 from fastapi.testclient import TestClient
-from brainmanager import api, api_chat
-from brainmanager.ai.grafikkarte import Grafikkarte
+from swipefile import api, api_chat
+from swipefile.ai.grafikkarte import Grafikkarte
 api._prepare_all = lambda: None; api._mail_due = lambda: False; api.api_sicherung._backup_due = lambda: False
 api.app.dependency_overrides[api.login] = lambda: "test"
 c = TestClient(api.app); ok = 0

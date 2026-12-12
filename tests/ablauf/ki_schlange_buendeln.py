@@ -2,11 +2,11 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tests.hilfen import umgebung
-umgebung.einrichten("ki_schlange_buendeln", db="brainmanager_schlange_test")
+umgebung.einrichten("ki_schlange_buendeln", db="swipefile_schlange_test")
 umgebung.datenbank(neu=True)
 import os, json
-from brainmanager.core.db import connect
-from brainmanager.core import kischlange, aufgaben
+from swipefile.core.db import connect
+from swipefile.core import kischlange, aufgaben
 with connect() as conn:
     aufgaben.ensure_schema(conn, force=True)
     keep = conn.execute("SELECT count(*) FROM ki_auftrag WHERE status = 'wartet'").fetchone()[0]

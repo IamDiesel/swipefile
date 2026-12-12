@@ -1,4 +1,4 @@
-from brainmanager.core import secrets
+from swipefile.core import secrets
 
 KEY = "sk-ant-api03-" + "A1b2C3d4" * 6
 

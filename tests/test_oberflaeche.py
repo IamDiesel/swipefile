@@ -3,7 +3,7 @@ nicht im Geruest, bleibt im Browser eine Ansicht leer, ohne dass ein anderer Tes
 import re
 from pathlib import Path
 
-WEB = Path(__file__).resolve().parent.parent / "brainmanager" / "web"
+WEB = Path(__file__).resolve().parent.parent / "swipefile" / "web"
 PAGE = (WEB / "index.html").read_text(encoding="utf-8")
 SCRIPTS = re.findall(r'<script src="/web/([^"]+)"></script>', PAGE)
 STYLES = re.findall(r'<link rel="stylesheet" href="/web/([^"]+)">', PAGE)

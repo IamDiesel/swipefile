@@ -1,4 +1,4 @@
-from brainmanager.core import schlagworte as sw
+from swipefile.core import schlagworte as sw
 
 
 def test_tags_are_cleaned():

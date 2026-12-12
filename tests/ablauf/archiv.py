@@ -5,9 +5,9 @@ from tests.hilfen import umgebung
 umgebung.einrichten("archiv")
 umgebung.datenbank()
 import os, json
-from brainmanager import api
-from brainmanager.core import archiv, aufgaben
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core import archiv, aufgaben
+from swipefile.core.db import connect
 ok = lambda cond, text: print(("OK   " if cond else "FEHL ") + text)
 with connect() as conn:
     # eigene Daten: zwei Mails (eine mit Betrag, ein Newsletter) und ein Brief mit Suchabschnitt

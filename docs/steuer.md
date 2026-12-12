@@ -37,4 +37,4 @@ Zwei Wege:
    geht nur über `localhost` oder https.
 
 Für WISO Steuer: den exportierten Ordner in der Steuer-Box unter „Belege & Dokumente“ hochladen.
-Eine Schnittstelle, über die BrainManager Daten direkt an WISO geben könnte, nennt Buhl nicht.
+Eine Schnittstelle, über die swipefile Daten direkt an WISO geben könnte, nennt Buhl nicht.

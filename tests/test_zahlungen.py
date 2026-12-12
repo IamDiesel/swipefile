@@ -3,7 +3,7 @@ from decimal import Decimal
 
 import pytest
 
-from brainmanager.core import splitwisekarten, zahlungen
+from swipefile.core import splitwisekarten, zahlungen
 
 # So exportiert das Online-Banking der Sparkassen und der BW-Bank ("CSV-CAMT"): Semikolon, Windows-Zeichensatz
 CAMT = (
@@ -128,7 +128,7 @@ def test_matches_same_amount_nearest_first():
 
 def test_partial_amount_parsing_and_split():
     from decimal import Decimal
-    from brainmanager.core import splitwisekarten as k
+    from swipefile.core import splitwisekarten as k
     total = Decimal("100.00")
     assert k.parse_part("60,00", total) == Decimal("60.00") and k.parse_part("60.5", total) == Decimal("60.50")
     assert k.parse_part("1.234,50", Decimal("2000")) == Decimal("1234.50") and k.parse_part(" 30 € ", total) == Decimal("30.00")
@@ -153,7 +153,7 @@ def test_partial_amount_parsing_and_split():
 def test_probable_duplicates_from_another_export_format():
     from datetime import date
     from decimal import Decimal
-    from brainmanager.core import zahlungen as z
+    from swipefile.core import zahlungen as z
     row = lambda day, amount, name, purpose="x", direction="ab": {"datum": date(2026, 11, day), "betrag": Decimal(amount), "richtung": direction,
                                                                    "empfaenger": name, "iban": "", "zweck": purpose}
     loose = lambda r: z.loose_key(r["datum"], r["betrag"], r["richtung"], r["empfaenger"], r["iban"])

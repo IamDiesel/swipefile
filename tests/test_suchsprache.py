@@ -1,4 +1,4 @@
-from brainmanager.core import suchsprache as s
+from swipefile.core import suchsprache as s
 
 
 def test_plain_words_stay_plain():

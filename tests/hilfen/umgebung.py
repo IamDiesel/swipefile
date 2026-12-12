@@ -1,7 +1,7 @@
 """Die Umgebung fuer Ablauf- und Browsertests.
 
 Diese Tests fahren die echte Schnittstelle gegen eine echte Datenbank. Damit dabei nie echte Daten beruehrt werden,
-stellt einrichten() alles um, bevor brainmanager geladen wird: eine eigene Datenbank (ihr Name muss auf _test enden),
+stellt einrichten() alles um, bevor swipefile geladen wird: eine eigene Datenbank (ihr Name muss auf _test enden),
 eigene Dateien in einem Arbeitsordner, keine Konten, keine Schluessel, keine erreichbare KI, Splitwise als Attrappe.
 
 Wo die Datenbank laeuft, sagen BM_TEST_DB_HOST / BM_TEST_DB_PORT / BM_TEST_DB_PASSWORD. Ohne Angabe gelten die Werte
@@ -21,7 +21,7 @@ URL = os.environ.get("BM_TEST_URL", "http://127.0.0.1:8021")          # der Test
 PORT = int(URL.rsplit(":", 1)[1])
 SPLITWISE_PORT = int(os.environ.get("BM_TEST_SPLITWISE_PORT", "8099"))
 SPLITWISE_URL = f"http://127.0.0.1:{SPLITWISE_PORT}/api/v3.0/"   # die Attrappe (tests/hilfen/splitwise_attrappe.py)
-DB_NAME = os.environ.get("BM_TEST_DB_NAME", "brainmanager_test")
+DB_NAME = os.environ.get("BM_TEST_DB_NAME", "swipefile_test")
 SECRET_KEYS = ("ANTHROPIC_API_KEY", "PAPERLESS_API_TOKEN")
 OWN_PREFIXES = ("BM_CALDAV", "BM_MAIL", "BM_GOOGLE_CLIENT", "BM_SPLITWISE", "BM_LOCAL_ONLY", "BM_OWNER", "BM_SICHERUNG", "BM_EXPORT", "BM_IMPORT", "BM_SCAN")
 
@@ -75,7 +75,7 @@ def datenbank(neu: bool = False) -> None:
             conn.execute(f'DROP DATABASE "{name}"')
         if not there or neu:
             conn.execute(f'CREATE DATABASE "{name}"')
-    from brainmanager.core import db as core
+    from swipefile.core import db as core
     with psycopg.connect(dbname=name, autocommit=True, **base) as conn:
         if conn.execute("SELECT 1 FROM pg_available_extensions WHERE name = 'vector'").fetchone():
             conn.execute(core.SCHEMA)
@@ -98,13 +98,13 @@ def dsn() -> str:
 
 def aufgabe(conn, titel: str = "Testaufgabe") -> int:
     """Legt eine offene Aufgabe an (oder nimmt die mit diesem Titel) und gibt ihre Nummer zurueck."""
-    from brainmanager.core import aufgaben
+    from swipefile.core import aufgaben
     aufgaben.ensure_schema(conn)
     row = conn.execute("SELECT id FROM aufgabe WHERE titel = %s ORDER BY id LIMIT 1", (titel,)).fetchone()
     if not row:   # mit einer Empfehlung in der Form, die der Dienst jeder Karte gibt: Ohne sie kann der Eingang die Karte nicht zeichnen
         import json
         from datetime import date
-        from brainmanager.core import empfehlung
+        from swipefile.core import empfehlung
         rec = json.dumps(empfehlung.normalize({"aktion": "todo", "todo": {"schritte": ["Ansehen"]}}, date.today()))
         row = conn.execute("INSERT INTO aufgabe (titel, grund, status, empfehlung) VALUES (%s, '', 'offen', %s) RETURNING id", (titel, rec)).fetchone()
         conn.commit()

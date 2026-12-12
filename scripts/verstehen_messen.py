@@ -19,10 +19,10 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from brainmanager.ai.llamacpp import LlamaCppProvider   # noqa: E402
-from brainmanager.ai.ollama import OllamaProvider   # noqa: E402
-from brainmanager.config import Settings   # noqa: E402
-from brainmanager.core import empfehlung, modelltest   # noqa: E402
+from swipefile.ai.llamacpp import LlamaCppProvider   # noqa: E402
+from swipefile.ai.ollama import OllamaProvider   # noqa: E402
+from swipefile.config import Settings   # noqa: E402
+from swipefile.core import empfehlung, modelltest   # noqa: E402
 from tests.verstehen.bewertung import score   # noqa: E402
 from tests.verstehen.schreiben import HEUTE, SCHREIBEN   # noqa: E402
 

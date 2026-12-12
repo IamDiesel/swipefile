@@ -2,9 +2,9 @@ from datetime import date
 
 import pytest
 
-from brainmanager.core import einstellungen, policy, vorgaenge
-from brainmanager.core.empfehlung import normalize, recommend
-from brainmanager.core.modules import load_modules
+from swipefile.core import einstellungen, policy, vorgaenge
+from swipefile.core.empfehlung import normalize, recommend
+from swipefile.core.modules import load_modules
 
 TODAY = date(2026, 12, 1)
 
@@ -67,7 +67,7 @@ def test_release_switches_are_declared_with_safe_defaults():
 
 
 def test_addresses_are_kind_and_number_and_reject_anything_else():
-    from brainmanager.core import adressen
+    from swipefile.core import adressen
     assert adressen.parse(" Brief:412 ") == ("brief", 412) and adressen.make("vorgang", 3) == "vorgang:3"
     assert adressen.of_task({"id": 9, "dokument_id": 412}) == "brief:412"
     assert adressen.of_task({"aufgabe_id": 9, "eintrag_id": 88, "quelle": "mail"}) == "mail:88"
@@ -81,7 +81,7 @@ def test_addresses_are_kind_and_number_and_reject_anything_else():
 
 
 def test_addresses_are_found_in_a_message_and_events_get_a_stable_key():
-    from brainmanager.core import adressen
+    from swipefile.core import adressen
     assert adressen.find_all("Vergleiche brief:412 mit Vertrag:7, nicht mit xbrief:9 oder brief:412.") == ["brief:412", "vertrag:7"]
     assert adressen.find_all("um 10:30 Uhr, http://host:8020/x") == []
     same = {"uid": "abc@cal", "beginn": "2026-12-10T09:30", "titel": "Notar"}

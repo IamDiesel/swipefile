@@ -1,10 +1,10 @@
 from datetime import date
 from email.message import EmailMessage
 
-from brainmanager.modules.mail import imap
-from brainmanager.modules.mail.imap import (MailConfig, accounts_from_env, fetch_new,
+from swipefile.modules.mail import imap
+from swipefile.modules.mail.imap import (MailConfig, accounts_from_env, fetch_new,
                                             html_to_text, imap_date, parse_message)
-from brainmanager.modules.mail.module import Plugin
+from swipefile.modules.mail.module import Plugin
 
 CONFIG = MailConfig(host="imap.example.org", port=993, user="ich@example.org", password="x",
                     folder="INBOX", days=14, limit=2)
@@ -189,8 +189,8 @@ def test_password_with_umlauts_is_sent_as_utf8(monkeypatch):
 
 
 def test_rejected_mailbox_is_not_retried_automatically_until_changed(monkeypatch):
-    from brainmanager.modules.mail.module import Plugin as Module
-    from brainmanager.core import konten
+    from swipefile.modules.mail.module import Plugin as Module
+    from swipefile.core import konten
     config = fake_server(monkeypatch)
     accounts = [config("falsch")]
     monkeypatch.setattr(imap, "all_accounts", lambda: accounts)
@@ -230,7 +230,7 @@ def test_lookback_fetches_in_batches_and_files_old_mail_without_card(monkeypatch
 
 
 def test_old_mail_from_lookback_is_filed_without_asking_the_ai():
-    from brainmanager.core import aufgaben
+    from swipefile.core import aufgaben
 
     class Conn:
         def __init__(self): self.sql = []

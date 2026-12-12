@@ -1,7 +1,7 @@
 """Nachschlagen auf Wunsch des Modells: Anfrage lesen, Runden begrenzen, Schema nur solange erlaubt."""
 from datetime import date
 
-from brainmanager.core import auftrag, nachschlagen
+from swipefile.core import auftrag, nachschlagen
 
 
 def test_wanted_cleans_and_skips_done():
@@ -73,7 +73,7 @@ def _pdf(pages=2):
 
 
 def test_render_page_as_image():
-    from brainmanager.core import seiten
+    from swipefile.core import seiten
     import io
     from PIL import Image
     image, count = seiten.render(_pdf(2), 2)

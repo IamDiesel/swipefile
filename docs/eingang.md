@@ -52,7 +52,7 @@ Auf der Karte lässt sich außerdem
 
 ## Anhänge von E-Mails
 
-Hat eine neue Mail Anhänge, holt BrainManager sie ein zweites Mal ganz (weiterhin nur lesend) und
+Hat eine neue Mail Anhänge, holt swipefile sie ein zweites Mal ganz (weiterhin nur lesend) und
 legt die Anhänge lokal ab, im Datenordner unter `secrets/anhaenge`. In der geöffneten Mail stehen
 sie als Verweise: PDFs und Bilder öffnen sich im Browser, alles andere wird heruntergeladen.
 

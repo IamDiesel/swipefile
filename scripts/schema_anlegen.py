@@ -1,11 +1,11 @@
 """Legt alle Tabellen an. Fuer eine frische Testinstanz, bevor es Dokumente gibt.
 
-  docker compose exec -T brainmanager python scripts/schema_anlegen.py
+  docker compose exec -T swipefile python scripts/schema_anlegen.py
 """
 
-from brainmanager.config import Settings
-from brainmanager.core import absender, aufgaben, vertraege
-from brainmanager.core.db import connect, ensure_schema
+from swipefile.config import Settings
+from swipefile.core import absender, aufgaben, vertraege
+from swipefile.core.db import connect, ensure_schema
 
 
 def main() -> None:

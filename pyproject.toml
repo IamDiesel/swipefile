@@ -1,5 +1,5 @@
 [project]
-name = "brainmanager"
+name = "swipefile"
 version = "0.1.0"
 description = "Second Brain mit lokaler KI und Claude-Schnittstelle"
 requires-python = ">=3.12"
@@ -26,10 +26,10 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["brainmanager*"]
+include = ["swipefile*"]
 
 [tool.setuptools.package-data]
-brainmanager = ["modules/*/manifest.json", "web/*.html", "web/*.js", "web/*.css"]
+swipefile = ["modules/*/manifest.json", "web/*.html", "web/*.js", "web/*.css"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

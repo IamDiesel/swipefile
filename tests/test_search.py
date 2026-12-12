@@ -1,4 +1,4 @@
-from brainmanager.core.search import fuse, query_terms
+from swipefile.core.search import fuse, query_terms
 
 
 def test_fuse_prefers_items_found_by_both():

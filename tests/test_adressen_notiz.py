@@ -1,5 +1,5 @@
 """Notizen haben eine Adresse wie jedes andere Artefakt; Gespraeche am Vorgang bekommen ihren Namen aus der ersten Frage."""
-from brainmanager.core import adressen, gespraeche
+from swipefile.core import adressen, gespraeche
 
 
 def test_note_addresses_are_recognised():

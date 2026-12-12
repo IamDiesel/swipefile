@@ -1,6 +1,6 @@
 # Bonsai 2.5 27B als zweites lokales Modell
 
-Ternary Bonsai 2.5 27B (PrismML) ist ein 27B-Modell in rund 6 GB. BrainManager bietet es im
+Ternary Bonsai 2.5 27B (PrismML) ist ein 27B-Modell in rund 6 GB. swipefile bietet es im
 Gespräch und für jede Aufgabe als Alternative an, sobald der dazugehörige Server läuft.
 
 ## Was gemessen wurde (RTX 2060, 6 GB)

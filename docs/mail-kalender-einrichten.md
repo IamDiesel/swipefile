@@ -5,7 +5,7 @@
 Postfächer, CalDAV-Kalender und den Google-Zugang legst du in der Oberfläche im Tab „Konten“ an.
 Jedes Modul bringt dort seine Formulare mit, samt Vorlagen für GMX, Gmail und Nextcloud.
 
-- **Speichern und prüfen:** Nach dem Speichern meldet sich BrainManager einmal beim Dienst an und
+- **Speichern und prüfen:** Nach dem Speichern meldet sich swipefile einmal beim Dienst an und
   sagt dir, ob der Zugang funktioniert. Dabei wird nichts verändert.
 - **Passwörter:** Sie liegen lokal in `<BM_DATA_DIR>/secrets/konten.json`, nicht in der Dropbox
   und nicht im Repository. Die Oberfläche bekommt sie nie zurück; beim Bearbeiten lässt du das
@@ -49,7 +49,7 @@ werden die anderen trotzdem abgerufen; der Fehler steht in der Oberfläche und u
 
 Das Postfach steht bei jeder Mail dabei. Erkennt die KI in einem Beleg ein Abo, kann sie so das
 Konto im Vertrag vermerken.
-- BrainManager öffnet den Ordner schreibgeschützt. Es markiert nichts als gelesen, verschiebt und
+- swipefile öffnet den Ordner schreibgeschützt. Es markiert nichts als gelesen, verschiebt und
   löscht nichts und sendet nichts.
 - Abgerufen wird, wenn du die Oberfläche öffnest, höchstens alle zehn Minuten. Sofort geht es mit
   `POST /api/mail/abrufen`.
@@ -57,15 +57,15 @@ Konto im Vertrag vermerken.
   `Precedence: bulk`) werden ohne KI-Aufruf abgelegt. Du findest sie unter dem Status „abgelegt“.
 - Zu allen anderen Mails bereitet die lokale KI eine Karte vor, wie bei Briefen. Der Mailtext
   bleibt in der lokalen Datenbank.
-- Eine vorgeschlagene Antwort öffnet sich als Entwurf in deinem Mailprogramm. BrainManager sendet
+- Eine vorgeschlagene Antwort öffnet sich als Entwurf in deinem Mailprogramm. swipefile sendet
   nie selbst.
 
 ## Mails versenden (standardmäßig aus)
 
-Ohne Freigabe öffnet BrainManager Antworten nur als Entwurf in deinem Mailprogramm. Direktes
+Ohne Freigabe öffnet swipefile Antworten nur als Entwurf in deinem Mailprogramm. Direktes
 Senden braucht drei Dinge:
 
-1. **Freigabe:** Im Tab „Konten“ unter „Einstellungen“ den Schalter „E-Mails aus BrainManager
+1. **Freigabe:** Im Tab „Konten“ unter „Einstellungen“ den Schalter „E-Mails aus swipefile
    versenden“ einschalten.
 2. **Ein Konto, das senden kann:**
    - Postfach (IMAP): Beim Konto zusätzlich den SMTP-Server eintragen, z. B. `mail.gmx.net`,
@@ -76,13 +76,13 @@ Senden braucht drei Dinge:
    erscheint ein Dialog mit Absender, Empfänger, Betreff und Text; erst „Jetzt senden“
    verschickt die Mail.
 
-Was BrainManager dabei ablehnt: mehr als einen Empfänger, einen leeren Betreff oder Text und
+Was swipefile dabei ablehnt: mehr als einen Empfänger, einen leeren Betreff oder Text und
 Entwürfe, in denen noch ein Platzhalter wie `[Name]` steht. Gesendet wird nur verschlüsselt.
 Die KI bereitet Entwürfe vor, löst aber nie selbst einen Versand aus.
 
-Bei einer Antwort auf eine abgerufene Mail hängt BrainManager die Antwort an den ursprünglichen
+Bei einer Antwort auf eine abgerufene Mail hängt swipefile die Antwort an den ursprünglichen
 Verlauf an. Ob die gesendete Mail im Ordner „Gesendet“ erscheint, entscheidet dein Anbieter;
-BrainManager legt sie dort nicht selbst ab.
+swipefile legt sie dort nicht selbst ab.
 
 ## Kalender (CalDAV)
 
@@ -127,9 +127,9 @@ BM_CALDAV_PASSWORD=...
   er trotzdem unter deinem Benutzernamen, mit einem Namen wie `familie_shared_by_anna`. Die
   Freigabe muss das Bearbeiten erlauben, sonst lehnt der Server neue Termine ab.
 - **Passwort:** In Nextcloud unter Einstellungen, Sicherheit, „Geräte & Sitzungen“ ein
-  App-Passwort erzeugen, z. B. mit dem Namen „BrainManager“. Es lässt sich dort jederzeit
+  App-Passwort erzeugen, z. B. mit dem Namen „swipefile“. Es lässt sich dort jederzeit
   widerrufen.
-- **Erreichbarkeit:** Der Rechner, auf dem BrainManager läuft, muss den Server über HTTPS mit
+- **Erreichbarkeit:** Der Rechner, auf dem swipefile läuft, muss den Server über HTTPS mit
   gültigem Zertifikat erreichen. Ein selbst signiertes Zertifikat wird abgelehnt.
 - Termine in einem gemeinsamen Kalender sehen alle, mit denen er geteilt ist.
 
@@ -166,7 +166,7 @@ Die Menüpunkte der Console ändern sich gelegentlich, die Schritte bleiben dies
 
 **Einmalig in der Google Cloud Console** (console.cloud.google.com, mit einem deiner Konten):
 
-1. Neues Projekt anlegen, z. B. „BrainManager“.
+1. Neues Projekt anlegen, z. B. „swipefile“.
 2. Die „Google Calendar API“ für das Projekt aktivieren, und für Mail zusätzlich die
    „Gmail API“.
 3. Den OAuth-Zustimmungsbildschirm einrichten: Nutzertyp „Extern“, App-Name und deine
@@ -178,42 +178,42 @@ Die Menüpunkte der Console ändern sich gelegentlich, die Schritte bleiben dies
    weiter.
 5. Anmeldedaten erstellen: „OAuth-Client-ID“, Anwendungstyp „Webanwendung“. Als autorisierte
    Weiterleitungs-URI genau eintragen: `http://localhost:8020/api/google/callback`
-6. Client-ID und Clientschlüssel in die `.env` eintragen und BrainManager neu starten:
+6. Client-ID und Clientschlüssel in die `.env` eintragen und swipefile neu starten:
 
 ```
 BM_GOOGLE_CLIENT_ID=...
 BM_GOOGLE_CLIENT_SECRET=...
 ```
 
-**Je Google-Konto, am Rechner, auf dem BrainManager läuft:**
+**Je Google-Konto, am Rechner, auf dem swipefile läuft:**
 
 1. Im Browser öffnen: `http://localhost:8020/api/google/verbinden?konto=Privat`
    (den Namen hinter `konto=` wählst du frei, je Konto einen anderen).
 2. Bei Google das gewünschte Konto wählen und den Zugriff bestätigen.
-3. Du landest wieder bei BrainManager mit der Meldung „Google-Konto verbunden“.
+3. Du landest wieder bei swipefile mit der Meldung „Google-Konto verbunden“.
 
 Das muss am Rechner selbst passieren, nicht am Handy: Google leitet nur an `localhost` zurück,
 nicht an eine Adresse im Heimnetz.
 
-**Was BrainManager darf und speichert**
+**Was swipefile darf und speichert**
 
 - Beim Verbinden kreuzt du an, wofür das Konto gilt: Kalender, Mail oder beides. Angefragt
   werden nur die Rechte der gewählten Dienste.
 - Kalender: Termine lesen und schreiben sowie die Liste deiner Kalender lesen. Vorhandene
-  Termine ändert oder löscht BrainManager nicht.
-- Mail: nur lesen. Mit diesem Recht kann BrainManager keine Mail ändern, verschieben, löschen
+  Termine ändert oder löscht swipefile nicht.
+- Mail: nur lesen. Mit diesem Recht kann swipefile keine Mail ändern, verschieben, löschen
   oder senden. Ein App-Passwort brauchst du für Gmail dann nicht mehr.
-- Du kannst auf der Google-Seite einzelne Rechte abwählen; BrainManager nutzt dann nur, was du
+- Du kannst auf der Google-Seite einzelne Rechte abwählen; swipefile nutzt dann nur, was du
   bestätigt hast. Um Dienste später zu ändern, verbindest du das Konto mit demselben Namen neu.
 - Gespeichert wird je Konto ein Erneuerungs-Token im lokalen Geheimnis-Ordner
   (`<BM_DATA_DIR>/secrets/google`), nicht in der Dropbox und nicht im Repository. Dein
-  Google-Passwort sieht BrainManager nie.
+  Google-Passwort sieht swipefile nie.
 - Angezeigt werden die Kalender, die du in Google eingeblendet hast. Nur lesbare Kalender
   (z. B. Feiertage) stehen nicht als Ziel zur Auswahl.
 - Trennen: `POST /api/google/trennen?konto=Privat` löscht das Token lokal. Den Zugriff selbst
   widerrufst du im Google-Konto unter Sicherheit bei den Drittanbieter-Zugriffen.
 
-Nach einer Änderung an `.env`: `docker compose up -d brainmanager`.
+Nach einer Änderung an `.env`: `docker compose up -d swipefile`.
 
 ## Stand der Prüfung
 

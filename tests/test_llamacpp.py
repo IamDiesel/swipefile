@@ -3,9 +3,9 @@ import json
 import httpx
 import pytest
 
-from brainmanager.ai.base import ProviderUnavailable
-from brainmanager.ai.llamacpp import LlamaCppProvider
-from brainmanager.core import chatmodelle
+from swipefile.ai.base import ProviderUnavailable
+from swipefile.ai.llamacpp import LlamaCppProvider
+from swipefile.core import chatmodelle
 
 
 def provider(handler) -> LlamaCppProvider:
@@ -93,8 +93,8 @@ def test_vision_and_sleep_are_read_from_the_server():
 def test_the_router_reads_each_task_with_its_model_and_alone_on_the_card():
     from contextlib import contextmanager
 
-    from brainmanager.ai.base import DataClass
-    from brainmanager.ai.router import AIRouter
+    from swipefile.ai.base import DataClass
+    from swipefile.ai.router import AIRouter
     calls, held = [], []
 
     class Fake:
@@ -156,7 +156,7 @@ def test_a_server_in_router_mode_offers_all_its_models_and_unloads_on_request():
 
 
 def test_the_group_sends_each_request_to_the_server_that_has_the_model():
-    from brainmanager.ai.llamacpp import LlamaCppGroup
+    from swipefile.ai.llamacpp import LlamaCppGroup
     asked = []
 
     def server(host, names):
@@ -189,7 +189,7 @@ def test_the_group_sends_each_request_to_the_server_that_has_the_model():
 
 
 def test_only_one_local_model_holds_the_graphics_card():
-    from brainmanager.ai.grafikkarte import Grafikkarte
+    from swipefile.ai.grafikkarte import Grafikkarte
     done = []
 
     class Ollama:
@@ -216,7 +216,7 @@ def test_only_one_local_model_holds_the_graphics_card():
 
 
 def test_foreign_script_in_an_answer_is_asked_again_and_removed_if_it_stays():
-    from brainmanager.ai import schrift
+    from swipefile.ai import schrift
     assert schrift.foreign({"a": "Bitte bis 15.01. zahlen", "b": ["über", "Straße", "€ 12,50 – „so“"]}) == set()
     assert schrift.foreign({"a": "Die Frist 截止 endet", "b": [{"c": "Привет"}]}, given="Absender: Привет GmbH") == {"截", "止"}
     assert schrift.strip({"a": "Die Frist 截止 endet 。", "n": 3, "b": ["ok"]}, {"截", "止", "。"}) == {"a": "Die Frist endet", "n": 3, "b": ["ok"]}
@@ -274,7 +274,7 @@ class _Clock:
 
 
 def _card(minutes=5):
-    from brainmanager.ai.grafikkarte import Grafikkarte
+    from swipefile.ai.grafikkarte import Grafikkarte
     done, clock = [], _Clock()
 
     class Ollama:
@@ -376,7 +376,7 @@ def test_big_models_are_released_when_their_time_is_up():
 
 
 def test_the_search_model_stays_next_to_a_big_model():
-    from brainmanager.ai.ollama import OllamaProvider
+    from swipefile.ai.ollama import OllamaProvider
     posted = []
 
     def handler(request):
@@ -399,7 +399,7 @@ def test_big_pictures_are_shrunk_before_they_go_to_the_model():
 
     from PIL import Image
 
-    from brainmanager.ai.llamacpp import IMAGE_SIDE
+    from swipefile.ai.llamacpp import IMAGE_SIDE
     def picture(width, height):
         out = io.BytesIO()
         Image.new("RGB", (width, height), "white").save(out, format="PNG")
@@ -421,7 +421,7 @@ def test_big_pictures_are_shrunk_before_they_go_to_the_model():
 
 
 def test_fit_keeps_everything_inside_the_window():
-    from brainmanager.ai import llamacpp
+    from swipefile.ai import llamacpp
     short = "Frage?"
     assert llamacpp.fit("Anweisung", short, 0, 2000) == (short, 2000)
     # wenig Platz: zuerst wird die Antwort kuerzer
@@ -443,7 +443,7 @@ def test_fit_keeps_everything_inside_the_window():
 
 def test_refused_explains_a_full_window():
     import httpx
-    from brainmanager.ai import llamacpp
+    from swipefile.ai import llamacpp
     full = httpx.Response(400, json={"error": {"code": 400, "type": "exceed_context_size_error", "message": "request (9000 tokens) exceeds the available context size (8192 tokens)"}})
     try:
         llamacpp.refused(full)
@@ -455,7 +455,7 @@ def test_refused_explains_a_full_window():
 
 
 def test_window_per_model():
-    from brainmanager.ai import llamacpp
+    from swipefile.ai import llamacpp
     assert llamacpp.context_of("qwen4-35b") == 16384 and llamacpp.context_of("gemma4-26b-a4b") == llamacpp.CONTEXT
     long = "a" * 30000 + " Frage?"
     assert llamacpp.fit("Anweisung", long, 0, 2000, llamacpp.context_of("qwen4-35b")) == (long, 2000)   # passt in 16k

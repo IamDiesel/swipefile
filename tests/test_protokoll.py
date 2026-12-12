@@ -1,6 +1,6 @@
 """Protokoll der Sammelaenderungen: was festgehalten wird und wie es heisst."""
 
-from brainmanager.core import protokoll
+from swipefile.core import protokoll
 
 
 def test_description_names_what_was_done():

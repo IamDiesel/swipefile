@@ -8,9 +8,9 @@ import os, json
 from datetime import date
 if os.path.exists(str(umgebung.WORK / "einst-tag.json")): os.remove(str(umgebung.WORK / "einst-tag.json"))
 from fastapi.testclient import TestClient
-from brainmanager import api
-from brainmanager.core import aufgaben, vertraege, schlagworte, vorgaenge
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core import aufgaben, vertraege, schlagworte, vorgaenge
+from swipefile.core.db import connect
 ok = lambda cond, text: print(("OK   " if cond else "FEHL ") + text)
 api.app.dependency_overrides[api.login] = lambda: "test"; api._mail_due = lambda: False
 calls = []

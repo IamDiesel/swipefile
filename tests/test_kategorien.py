@@ -1,7 +1,7 @@
 import pytest
 
-from brainmanager.core import einstellungen, kategorien, policy
-from brainmanager.modules.briefe import steckbrief
+from swipefile.core import einstellungen, kategorien, policy
+from swipefile.modules.briefe import steckbrief
 
 
 @pytest.fixture(autouse=True)

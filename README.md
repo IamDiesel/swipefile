@@ -8,8 +8,8 @@ is carried out (a task, a calendar entry, a reply, a Splitwise expense). Swipe l
 filed without a task. Everything stays searchable in the archive either way.
 
 This is a private after-hours project that I use for my own household. The interface and the code
-comments are German. The Python package and the environment variables still carry the working title
-`brainmanager` (`BM_...`).
+comments are German. A few identifiers that existing data depends on keep the former working title
+`brainmanager`: the database name, calendar UIDs, backup file names and the `BM_` environment variables.
 
 ## What it does
 
@@ -49,11 +49,11 @@ comments are German. The Python package and the environment variables still carr
 
 | Part | Where | Notes |
 | --- | --- | --- |
-| AI layer | `brainmanager/ai` | one interface for chat, schema extraction and embeddings; providers Ollama and Claude |
-| Core | `brainmanager/core` | cases, tasks, contracts, payments, search language, knowledge, queue for model jobs |
-| Modules | `brainmanager/modules` | a module is a folder with `manifest.json` and `module.py`: letters, mail, calendar, Splitwise |
-| HTTP API | `brainmanager/api.py`, `api_*.py` | FastAPI, one file per area |
-| Web UI | `brainmanager/web` | plain HTML, CSS and JavaScript without a build step, touch and mouse |
+| AI layer | `swipefile/ai` | one interface for chat, schema extraction and embeddings; providers Ollama and Claude |
+| Core | `swipefile/core` | cases, tasks, contracts, payments, search language, knowledge, queue for model jobs |
+| Modules | `swipefile/modules` | a module is a folder with `manifest.json` and `module.py`: letters, mail, calendar, Splitwise |
+| HTTP API | `swipefile/api.py`, `api_*.py` | FastAPI, one file per area |
+| Web UI | `swipefile/web` | plain HTML, CSS and JavaScript without a build step, touch and mouse |
 | MCP server | `mcp_server/` | tools for Claude on top of the HTTP API |
 | Services | `docker-compose.yml` | PostgreSQL with pgvector, Paperless-ngx |
 
@@ -67,7 +67,7 @@ py -m venv .venv
 .venv\Scripts\pip install -e ".[dev]"
 .venv\Scripts\pytest
 docker compose --env-file .env up -d
-.venv\Scripts\uvicorn brainmanager.api:app --port 8000
+.venv\Scripts\uvicorn swipefile.api:app --port 8000
 ```
 
 Details in German: [README.de.md](README.de.md), `docs/eingang.md`, `docs/mail-kalender-einrichten.md`,

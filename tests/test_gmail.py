@@ -5,9 +5,9 @@ from urllib.parse import parse_qs, urlparse
 import httpx
 import pytest
 
-from brainmanager.core.modules import load_modules
-from brainmanager.modules.kalender import google, kalender
-from brainmanager.modules.mail import gmail
+from swipefile.core.modules import load_modules
+from swipefile.modules.kalender import google, kalender
+from swipefile.modules.mail import gmail
 
 CONFIG = google.GoogleConfig(client_id="cid", client_secret="geheim",
                              redirect="http://localhost:8020/api/google/callback")

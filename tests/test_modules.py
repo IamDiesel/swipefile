@@ -1,5 +1,5 @@
-from brainmanager.ai import DataClass
-from brainmanager.core import load_modules
+from swipefile.ai import DataClass
+from swipefile.core import load_modules
 
 
 def test_briefe_module_loads():

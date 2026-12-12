@@ -1,4 +1,4 @@
-# Dienste, die BrainManager braucht. Ollama laeuft nativ unter Windows (GPU).
+# Dienste, die swipefile braucht. Ollama laeuft nativ unter Windows (GPU).
 # Start:  docker compose --env-file .env up -d
 
 services:
@@ -55,15 +55,15 @@ services:
       # Dokumentenarchiv: eigener Ort, z. B. im Dropbox-Ordner
       - ${BM_ARCHIVE_DIR}:/usr/src/paperless/media
       - ${BM_DATA_DIR}/paperless/export:/usr/src/paperless/export
-      # BrainManager legt getrennte Einzeldokumente hier ab
+      # swipefile legt getrennte Einzeldokumente hier ab
       - ${BM_DATA_DIR}/paperless/consume:/usr/src/paperless/consume
       # Arbeitsordner fuer die Texterkennung beim Stapel-Trennen
       - ${BM_DATA_DIR}/work:/work
 
-  brainmanager:
+  swipefile:
     # Eigenes Abbild mit Python, Texterkennung und Paketen (Dockerfile). Der Quelltext wird als Ordner eingebunden.
     build: .
-    image: brainmanager-dienst
+    image: swipefile-dienst
     restart: unless-stopped
     depends_on: [db, paperless]
     working_dir: /app
@@ -77,7 +77,7 @@ services:
       - ${BM_IMPORT_DIR:-${BM_DATA_DIR}/import}:/import:ro
       # Ordner, in den die App exportiert (z. B. Steuerunterlagen eines Jahres). Frei waehlbar ueber BM_EXPORT_DIR.
       - ${BM_EXPORT_DIR:-${BM_DATA_DIR}/export}:/export
-      # Sicherungen von BrainManager (Datenbank, Einstellungen, Anhaenge). Am besten auf einer anderen Platte.
+      # Sicherungen von swipefile (Datenbank, Einstellungen, Anhaenge). Am besten auf einer anderen Platte.
       - ${BM_SICHERUNG_DIR:-${BM_DATA_DIR}/sicherung}:/sicherung
     environment:
       BM_DB_HOST: db

@@ -1,6 +1,6 @@
 import pytest
 
-from brainmanager.core import termine
+from swipefile.core import termine
 
 
 def test_change_is_cleaned_and_checked():

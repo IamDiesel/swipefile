@@ -5,10 +5,10 @@ import json
 import httpx
 import pytest
 
-from brainmanager.core import einstellungen, konten
-from brainmanager.core.modules import load_modules
-from brainmanager.modules.kalender import google
-from brainmanager.modules.mail import senden
+from swipefile.core import einstellungen, konten
+from swipefile.core.modules import load_modules
+from swipefile.modules.kalender import google
+from swipefile.modules.mail import senden
 
 
 @pytest.fixture(autouse=True)

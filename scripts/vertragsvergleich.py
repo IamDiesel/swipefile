@@ -26,10 +26,10 @@ from pathlib import Path
 
 import httpx
 
-from brainmanager.ai.ollama import OllamaProvider
-from brainmanager.config import Settings
-from brainmanager.core import aufgaben, vertraege, vertragsabgleich
-from brainmanager.core.db import connect
+from swipefile.ai.ollama import OllamaProvider
+from swipefile.config import Settings
+from swipefile.core import aufgaben, vertraege, vertragsabgleich
+from swipefile.core.db import connect
 
 
 def llama_extract(url: str, timeout: float):

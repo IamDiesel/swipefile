@@ -1,5 +1,5 @@
-from brainmanager.core import arten
-from brainmanager.modules.briefe.steckbrief import Steckbrief, schema, instruction
+from swipefile.core import arten
+from swipefile.modules.briefe.steckbrief import Steckbrief, schema, instruction
 
 
 def test_fixed_kinds_stay():

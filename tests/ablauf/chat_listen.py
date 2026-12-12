@@ -7,9 +7,9 @@ from tests.hilfen import umgebung
 umgebung.einrichten("chatlisten")
 umgebung.datenbank()
 from datetime import date
-from brainmanager import api
-from brainmanager.core import einstellungen, listen, vertraege
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core import einstellungen, listen, vertraege
+from swipefile.core.db import connect
 api._prepare_all = lambda: None; api._mail_due = lambda: False
 ok = 0
 def check(cond, label):

@@ -17,10 +17,10 @@ from pathlib import Path
 
 import httpx
 
-from brainmanager.ai.ollama import OllamaProvider
-from brainmanager.config import Settings
-from brainmanager.core import modelltest
-from brainmanager.core.db import connect
+from swipefile.ai.ollama import OllamaProvider
+from swipefile.config import Settings
+from swipefile.core import modelltest
+from swipefile.core.db import connect
 
 
 def installed_models(url: str) -> set[str]:

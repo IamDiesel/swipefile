@@ -1,4 +1,4 @@
-from brainmanager.core import amazon
+from swipefile.core import amazon
 
 # So sehen die Mails von Amazon als Text aus (Produktnamen erfunden)
 ORDERED = """Meine Bestellungen
@@ -57,7 +57,7 @@ def test_order_number_and_short_names():
 
 def test_search_from_covers_earlier_cutoff_and_gaps():
     from datetime import date
-    from brainmanager.core import amazon
+    from swipefile.core import amazon
     start, today = date(2026, 4, 24), date(2026, 12, 20)
     assert amazon.search_from(start, None, None, today) == start                       # noch nie gesucht
     assert amazon.search_from(start, "2026-06-01", "2026-12-19", today) == start       # Stichtag liegt jetzt frueher

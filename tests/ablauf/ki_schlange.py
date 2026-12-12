@@ -2,15 +2,15 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tests.hilfen import umgebung
-umgebung.einrichten("ki_schlange", db="brainmanager_schlange_test")
+umgebung.einrichten("ki_schlange", db="swipefile_schlange_test")
 umgebung.datenbank(neu=True)
 import os, json, time, threading
 from datetime import date
 from fastapi.testclient import TestClient
-from brainmanager import api
-from brainmanager.ai.base import ProviderUnavailable
-from brainmanager.core import aufgaben, kischlange
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.ai.base import ProviderUnavailable
+from swipefile.core import aufgaben, kischlange
+from swipefile.core.db import connect
 n = {"ok": 0, "fehl": 0}
 def ok(cond, text):
     n["ok" if cond else "fehl"] += 1; print(("OK   " if cond else "FEHL ") + text)

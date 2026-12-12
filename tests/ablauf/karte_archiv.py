@@ -8,9 +8,9 @@ from tests.hilfen import umgebung
 umgebung.einrichten("kartearchiv")
 umgebung.datenbank()
 from datetime import date
-from brainmanager import api
-from brainmanager.core import aufgaben, empfehlung, listen
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core import aufgaben, empfehlung, listen
+from swipefile.core.db import connect
 api._prepare_all = lambda: None; api._mail_due = lambda: False
 api._search_ollama.embed = None   # keine Suche nach Bedeutung im Test: die Textsuche reicht
 ok = 0
@@ -88,7 +88,7 @@ with connect() as conn:
 check("ARCHIV" not in sent["text"] and "Ihr Beitrag steigt" in sent["text"], sent["text"][:400])
 
 # 5. Das Modell schlaegt selbst nach: suchen, einen Brief ganz lesen, einen langen in Abschnitten
-from brainmanager.core import nachschlagen
+from swipefile.core import nachschlagen
 LONG = [f"Abschnitt {n}: " + ("Allgemeine Bedingungen. " * 40) + (" Die Kinderzulage betraegt 300 Euro je Kind." if n == 7 else "") for n in range(1, 10)]
 with connect() as conn:
     conn.execute("INSERT INTO dokument (paperless_id, titel, absender, dokumenttyp, kategorie, datum, kurzfassung) VALUES (%s, 'Archivtest Bedingungen', "
@@ -108,7 +108,7 @@ with connect() as conn:
     check("#7:" in focused and "300 Euro" in focused and "Kinderzulage je Kind" in focused, focused[:700])
     # Kurzfassungen je Abschnitt (nachts im Hintergrund): Danach zeigt die Uebersicht sie fuer die uebrigen Abschnitte
     from datetime import datetime
-    from brainmanager.core import abschnitte
+    from swipefile.core import abschnitte
     check(abschnitte.night(datetime(2026, 12, 8, 23)) and not abschnitte.night(datetime(2026, 12, 8, 12)), "nur nachts")
     abschnitte.LONG = 5000
     asked_short = []
@@ -142,7 +142,7 @@ check("300 Euro" in out["antwort"] and out["nachgeschlagen"] == [f"brief:{BASE +
 # 7. Seiten als Bild: Die App holt das PDF aus Paperless (hier nachgestellt) und zeigt dem Modell die Seite
 import io
 from PIL import Image
-from brainmanager import api_import
+from swipefile import api_import
 sheets = [Image.new("RGB", (595, 842), "white") for _ in range(2)]
 buffer = io.BytesIO(); sheets[0].save(buffer, "PDF", save_all=True, append_images=sheets[1:])
 asked_for = []

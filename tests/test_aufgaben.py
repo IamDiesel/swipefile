@@ -1,6 +1,6 @@
 from datetime import date
 
-from brainmanager.core.aufgaben import ACTIONS, STATES, proposal_from
+from swipefile.core.aufgaben import ACTIONS, STATES, proposal_from
 
 TODAY = date(2026, 11, 30)
 
@@ -39,7 +39,7 @@ def test_far_future_date_is_not_a_due_date():
 
 def test_restack_wish_reaches_the_ai_for_own_tasks():
     from datetime import date
-    from brainmanager.core import aufgaben
+    from swipefile.core import aufgaben
 
     task = {"id": 7, "quelle": "eigen", "titel": "Fitnessstudio kündigen", "notiz": "Vertrag endet im März",
             "empfehlung": {"aktion": "todo", "titel": "Fitnessstudio kündigen", "vorgang": "Sport"}}

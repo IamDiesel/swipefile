@@ -1,6 +1,6 @@
 from datetime import date
 
-from brainmanager.core import modelltest
+from swipefile.core import modelltest
 
 TODAY = date(2026, 12, 1)
 DOCS = [{"id": 2, "titel": "Beitragsrechnung", "kategorie": "Versicherung", "absender": "Nordlicht",

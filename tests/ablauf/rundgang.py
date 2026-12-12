@@ -9,7 +9,7 @@ from tests.hilfen import umgebung
 umgebung.einrichten("rundgang")
 umgebung.datenbank()
 from fastapi.testclient import TestClient
-from brainmanager import api
+from swipefile import api
 
 api.app.dependency_overrides[api.login] = lambda: "test"
 client = TestClient(api.app, raise_server_exceptions=False)

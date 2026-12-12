@@ -3,7 +3,7 @@ dort faellt erst beim Aufruf auf; dieser Test liest die Dateien und prueft, dass
 import ast
 from pathlib import Path
 
-PKG = Path(__file__).resolve().parent.parent / "brainmanager"
+PKG = Path(__file__).resolve().parent.parent / "swipefile"
 
 
 def top_names(path: Path) -> set[str]:

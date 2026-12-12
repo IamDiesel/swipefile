@@ -8,7 +8,7 @@ from __future__ import annotations
 import sys
 from collections import Counter
 
-from brainmanager.core import aufgaben, db
+from swipefile.core import aufgaben, db
 
 
 def main() -> None:

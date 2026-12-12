@@ -23,9 +23,9 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from brainmanager.config import Settings
-from brainmanager.core import altbestand
-from brainmanager.modules.briefe.paperless import consume_now
+from swipefile.config import Settings
+from swipefile.core import altbestand
+from swipefile.modules.briefe.paperless import consume_now
 
 REPO = Path(__file__).resolve().parent.parent
 COUNT_CODE = "from documents.models import Document\nprint('BMCOUNT', Document.objects.count())\n"
@@ -66,8 +66,8 @@ def announce(items, roots) -> None:
     """Meldet den Lauf in der App an: Unter "Import" steht dann der Fortschritt, und die App
     hilft bei der Auswertung mit. Ohne Datenbank laeuft der Import trotzdem."""
     try:
-        from brainmanager.core import importdienst
-        from brainmanager.core.db import connect
+        from swipefile.core import importdienst
+        from swipefile.core.db import connect
         with connect() as conn:
             importdienst.ensure_schema(conn)
             importdienst.register_external(

@@ -1,6 +1,6 @@
 """Steuerunterlagen: Belegart, Summen, Dateinamen und die Belegliste."""
 
-from brainmanager.core import steuer
+from swipefile.core import steuer
 
 
 def item(**more):

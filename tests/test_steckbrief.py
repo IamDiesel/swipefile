@@ -1,6 +1,6 @@
 from datetime import date
 
-from brainmanager.modules.briefe.steckbrief import Steckbrief, chunk_text, parse_date
+from swipefile.modules.briefe.steckbrief import Steckbrief, chunk_text, parse_date
 
 
 def test_parse_date_accepts_both_formats():
@@ -50,7 +50,7 @@ def test_chunk_text_splits_overlong_paragraph():
 
 
 def test_safe_name_removes_path_characters():
-    from brainmanager.modules.briefe.paperless import safe_name
+    from swipefile.modules.briefe.paperless import safe_name
     assert safe_name('Beitrag 2026/27: "Hausrat" <neu>') == "Beitrag 2026 27 Hausrat neu"
     assert safe_name("  ") == "Unbekannt"
     assert len(safe_name("x" * 200)) == 60
@@ -64,7 +64,7 @@ def test_action_only_when_explicitly_needed():
 
 
 def test_implausible_amount_and_future_date_are_dropped():
-    from brainmanager.modules.briefe.steckbrief import Steckbrief
+    from swipefile.modules.briefe.steckbrief import Steckbrief
     brief = Steckbrief.from_model_output({"titel": "Depotauszug", "betrag_eur": 4912345678901234, "datum": "2090-01-01", "frist": "2090-01-01"})
     assert brief.betrag_eur is None and brief.datum is None and brief.frist is not None   # ein Rentenbeginn darf in der Zukunft liegen
     assert Steckbrief.from_model_output({"titel": "x", "betrag_eur": 1234.5, "datum": "2019-05-02"}).betrag_eur == 1234.5
@@ -73,7 +73,7 @@ def test_implausible_amount_and_future_date_are_dropped():
 
 
 def test_numbers_are_taken_out_of_the_kind_of_letter():
-    from brainmanager.modules.briefe.steckbrief import clean_kind
+    from swipefile.modules.briefe.steckbrief import clean_kind
     assert clean_kind("Versicherungsschein-Nr. 222005004817") == "Versicherungsschein"
     assert clean_kind("Versicherungsschein-Nr. L 222005004817") == "Versicherungsschein"
     assert clean_kind("Police Nr. 1234 5678 / Nachtrag") == "Police / Nachtrag"

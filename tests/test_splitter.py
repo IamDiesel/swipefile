@@ -1,6 +1,6 @@
 from pypdf import PdfReader, PdfWriter
 
-from brainmanager.modules.briefe.splitter import (ai_decider, is_blank, plan_parts,
+from swipefile.modules.briefe.splitter import (ai_decider, is_blank, plan_parts,
                                                    write_parts)
 
 LETTER_A1 = "Stadtwerke Musterstadt GmbH\nJahresabrechnung Strom 2026\nSehr geehrter Herr Mustermann, " * 3
@@ -88,7 +88,7 @@ def test_duplex_blank_back_then_new_sheet_is_judged():
 # ---- Seitenzaehlung in vielen Schreibweisen -------------------------------------------------
 
 def test_page_marks_in_their_usual_spellings():
-    from brainmanager.modules.briefe.splitter import page_mark
+    from swipefile.modules.briefe.splitter import page_mark
     assert page_mark("Text\nSeite 2 von 3\n") == (2, 3)
     assert page_mark("Seite2von3") == (2, 3) and page_mark("Seite: 2 / 3") == (2, 3) and page_mark("Seite 2/3") == (2, 3)
     assert page_mark("Blatt 3 von 4") == (3, 4) and page_mark("Page 2 of 5") == (2, 5) and page_mark("S. 2/3 der Mitteilung") == (2, 3)

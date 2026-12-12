@@ -1,6 +1,6 @@
 """Schreibende Anfragen nur von der App selbst, und nicht beliebig gross."""
 
-from brainmanager.core import herkunft
+from swipefile.core import herkunft
 
 HOST = {"host": "192.168.1.20:8020"}
 
@@ -23,7 +23,7 @@ def test_foreign_page_is_refused_for_every_changing_method():
 def test_share_target_and_proxy_still_work(monkeypatch):
     assert herkunft.check("POST", herkunft.SHARE_TARGET, {**HOST, "origin": "null"}) is None
     assert herkunft.check("POST", herkunft.SHARE_TARGET, {**HOST, "origin": "https://boese.example"})[0] == 403
-    proxied = {"host": "brainmanager:8000", "x-forwarded-host": "brain.example.org", "origin": "https://brain.example.org"}
+    proxied = {"host": "swipefile:8000", "x-forwarded-host": "brain.example.org", "origin": "https://brain.example.org"}
     assert herkunft.check("POST", "/api/aufgaben", proxied) is None
     monkeypatch.setenv("BM_ALLOWED_ORIGINS", "https://brain.example.org, heimpc.local:8020")
     assert herkunft.check("POST", "/api/aufgaben", {"host": "intern:8000", "origin": "https://brain.example.org"}) is None

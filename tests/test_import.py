@@ -4,8 +4,8 @@ from datetime import date
 import pytest
 from pypdf import PdfReader
 
-from brainmanager.core import importdienst
-from brainmanager.modules.briefe.paperless import parse_task
+from swipefile.core import importdienst
+from swipefile.modules.briefe.paperless import parse_task
 
 
 def test_paths_stay_inside_the_import_folder(tmp_path):
@@ -101,7 +101,7 @@ def test_upload_is_checked_before_it_reaches_paperless():
 def test_files_from_a_chosen_folder_get_recognisable_names():
     name = importdienst.folder_name("Unterlagen/Steuer/2019/Belege/Spende Verein.PDF", b"%PDF spende", "Steuer")
     assert name.startswith("altbestand__steuer__2019__") and name.endswith("__Spende Verein.pdf")
-    from brainmanager.core import altbestand
+    from swipefile.core import altbestand
     assert altbestand.parse(name)["year"] == 2019 and altbestand.category_for(name) == "Steuer"
     assert importdienst.folder_name("Lose.pdf", b"x", None).startswith("altbestand__import__0000__")
     assert importdienst.folder_name("C:\\Ordner\\2024\\a b.jpg", b"x", "Vermögensbildung").startswith("altbestand__vermoegensbildung__2024__")

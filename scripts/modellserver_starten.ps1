@@ -1,5 +1,5 @@
 <#
-Startet die llama.cpp-Server mit den grossen lokalen Modellen fuer BrainManager.
+Startet die llama.cpp-Server mit den grossen lokalen Modellen fuer swipefile.
 
   powershell -ExecutionPolicy Bypass -File scripts\modellserver_starten.ps1              (startet beide Server)
   powershell -ExecutionPolicy Bypass -File scripts\modellserver_starten.ps1 -Waechter    (bleibt laufen und startet einen Server nach einem Absturz neu)
@@ -8,7 +8,7 @@ Startet die llama.cpp-Server mit den grossen lokalen Modellen fuer BrainManager.
 
 Zwei Server, beide im Verteiler-Betrieb: Jeder bietet seine Modelle an und laedt das verlangte auf
 Zuruf. Es ist je Server hoechstens ein Modell geladen. Wann es Grafikkarte und Arbeitsspeicher wieder
-freigibt, bestimmt BrainManager (drei Minuten nach Hintergrundarbeit, nach einem Gespraech die dort
+freigibt, bestimmt swipefile (drei Minuten nach Hintergrundarbeit, nach einem Gespraech die dort
 eingestellte Bereitzeit); laeuft die App nicht, tut es der Server nach -Ruhe Sekunden selbst.
 
   gross   Port 9933  offizieller llama.cpp-Server: Qwen 4, Qwen3.6, Gemma 4 26B, Ornith
@@ -18,14 +18,14 @@ Welche Modelle mit welchen Einstellungen laufen, steht in scripts\modellserver\<
 <Werkzeuge>\modellserver-<Name>.ini eine eigene Fassung, hat sie Vorrang (anderer Rechner, andere Pfade).
 Ein Server, dessen Programm fehlt, wird uebersprungen.
 
-Die Server lauschen nur auf diesem Rechner (127.0.0.1). BrainManager findet sie ueber LLAMACPP_URL in
+Die Server lauschen nur auf diesem Rechner (127.0.0.1). swipefile findet sie ueber LLAMACPP_URL in
 der .env, beide Adressen durch Komma getrennt:
   LLAMACPP_URL=http://host.docker.internal:9933,http://host.docker.internal:9931
 Laeuft ein Server nicht, fehlen seine Modelle in der Auswahl, und die Aufgaben uebernimmt das Standardmodell.
 #>
 param(
   [string]$Werkzeuge = "C:\BrainManager\werkzeuge",   # auf der SSD: Die Modelle laden nach jeder Ruhepause neu von der Platte
-  [int]$Ruhe = 2400,   # Sekunden; nur das Netz darunter. Im Betrieb entlaedt BrainManager die Modelle selbst (Einstellungen, "Gespraech hat Vorrang")
+  [int]$Ruhe = 2400,   # Sekunden; nur das Netz darunter. Im Betrieb entlaedt swipefile die Modelle selbst (Einstellungen, "Gespraech hat Vorrang")
   [ValidateSet("", "gross", "bonsai")][string]$Nur = "",
   [switch]$Waechter,
   [switch]$Stoppen

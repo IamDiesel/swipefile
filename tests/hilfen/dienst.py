@@ -5,7 +5,7 @@ from tests.hilfen import umgebung
 umgebung.einrichten("dienst")
 import os, json
 import uvicorn
-from brainmanager import api
+from swipefile import api
 api.app.dependency_overrides[api.login] = lambda: "test"; api._prepare_all = lambda: None; api._mail_due = lambda: False
 api.api_sicherung._backup_due = lambda: False
 uvicorn.run(api.app, host="127.0.0.1", port=umgebung.PORT, log_level="warning")

@@ -1,7 +1,7 @@
 """Tabellen werden einmal je Start angelegt; fehlen sie spaeter, wieder (core/tabellen.py)."""
 from types import SimpleNamespace
 
-from brainmanager.core import tabellen
+from swipefile.core import tabellen
 
 
 class Conn:

@@ -1,6 +1,6 @@
 from datetime import date
 
-from brainmanager.core import vertraege as v
+from swipefile.core import vertraege as v
 
 TODAY = date(2026, 12, 1)
 

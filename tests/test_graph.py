@@ -1,4 +1,4 @@
-from brainmanager.core import graph
+from swipefile.core import graph
 
 
 def sample() -> graph.Graph:

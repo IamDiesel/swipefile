@@ -3,8 +3,8 @@ from datetime import datetime
 import httpx
 import pytest
 
-from brainmanager.core.empfehlung import to_ics
-from brainmanager.modules.kalender.caldav import (CalDav, CalendarConfig, CalendarError,
+from swipefile.core.empfehlung import to_ics
+from swipefile.modules.kalender.caldav import (CalDav, CalendarConfig, CalendarError,
                                                   parse_events)
 
 CONFIG = CalendarConfig(url="https://dav.example.org/cal/privat", user="ich", password="x")
@@ -132,7 +132,7 @@ def test_timezone_setting_decides_the_shown_time(monkeypatch):
 
 # ---- vollstaendig lesen und zurueckschreiben ------------------------------------------------------
 
-from brainmanager.modules.kalender.caldav import CalendarConflict, parse_details, rewrite_event   # noqa: E402
+from swipefile.modules.kalender.caldav import CalendarConflict, parse_details, rewrite_event   # noqa: E402
 
 FULL = ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example//DE\r\nBEGIN:VEVENT\r\nUID:abc-1\r\nDTSTAMP:20261101T080000Z\r\nSEQUENCE:2\r\n"
         "SUMMARY:Zahnarzt\\, Kontrolle\r\nDTSTART;TZID=Europe/Berlin:20261203T093000\r\nDTEND;TZID=Europe/Berlin:20261203T101500\r\n"
@@ -235,7 +235,7 @@ def test_change_reports_conflicts_missing_events_and_foreign_addresses():
 
 # ---- anlegen und loeschen ------------------------------------------------------------------------
 
-from brainmanager.modules.kalender.caldav import new_event_ics, repeat_rule   # noqa: E402
+from swipefile.modules.kalender.caldav import new_event_ics, repeat_rule   # noqa: E402
 
 
 def test_new_event_is_written_in_utc_without_overwriting(monkeypatch):

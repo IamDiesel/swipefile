@@ -1,24 +1,24 @@
-# Claude Desktop mit BrainManager verbinden (MCP)
+# Claude Desktop mit swipefile verbinden (MCP)
 
-Der MCP-Server laeuft auf dem Geraet, auf dem Claude Desktop laeuft, und fragt BrainManager
+Der MCP-Server laeuft auf dem Geraet, auf dem Claude Desktop laeuft, und fragt swipefile
 ueber das Netz ab. Claude sieht nur geschwaerzte Steckbriefe, nie Dokumente.
 
 ## Auf dem jeweiligen Geraet (PC oder Laptop)
 
 1. Python installieren, dann: `pip install mcp httpx`
-2. Die Datei `mcp_server/brainmanager_mcp.py` auf das Geraet kopieren.
+2. Die Datei `mcp_server/swipefile_mcp.py` auf das Geraet kopieren.
 3. In Claude Desktop: Einstellungen > Entwickler > Konfiguration bearbeiten und eintragen:
 
 ```json
 {
   "mcpServers": {
-    "brainmanager": {
+    "swipefile": {
       "command": "python",
-      "args": ["C:\\Pfad\\zu\\brainmanager_mcp.py"],
+      "args": ["C:\\Pfad\\zu\\swipefile_mcp.py"],
       "env": {
-        "BRAINMANAGER_URL": "http://192.168.1.20:8020",
-        "BRAINMANAGER_USER": "dein-paperless-benutzer",
-        "BRAINMANAGER_PASSWORD": "dein-paperless-passwort"
+        "SWIPEFILE_URL": "http://192.168.1.20:8020",
+        "SWIPEFILE_USER": "dein-paperless-benutzer",
+        "SWIPEFILE_PASSWORD": "dein-paperless-passwort"
       }
     }
   }
@@ -38,7 +38,7 @@ Am PC selbst lautet die Adresse `http://localhost:8020`.
 
 ## Was Claude darf
 
-Das legst du in BrainManager unter „Konten & Einstellungen“ fest, alles ist standardmäßig aus:
+Das legst du in swipefile unter „Konten & Einstellungen“ fest, alles ist standardmäßig aus:
 
 - **Kein Onlinezugriff für Claude** (Hauptschalter): Ist er an, bekommt der MCP-Server auf jede
   Anfrage eine Absage, egal was sonst freigegeben ist.
@@ -57,5 +57,5 @@ Das legst du in BrainManager unter „Konten & Einstellungen“ fest, alles ist 
 - **Alle anhaken**: setzt alle Freigaben für Claude auf einmal, auch die gesperrten Kategorien.
   Dokumente selbst werden auch dann nicht übertragen, und Nummern und Adressen bleiben geschwärzt.
 
-Nach einer Aktualisierung von BrainManager die Datei `brainmanager_mcp.py` neu auf das Gerät mit
+Nach einer Aktualisierung von swipefile die Datei `swipefile_mcp.py` neu auf das Gerät mit
 Claude Desktop kopieren und Claude Desktop neu starten, sonst fehlen die neuen Werkzeuge.

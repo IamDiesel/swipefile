@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tests.hilfen import umgebung
 umgebung.einrichten("routen")
 from starlette.routing import Match
-from brainmanager import api
+from swipefile import api
 
 routes = [r for r in api.app.routes if hasattr(r, "methods")]
 shadowed = []

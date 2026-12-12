@@ -1,4 +1,4 @@
-from brainmanager.core import einstellungen, modellwahl
+from swipefile.core import einstellungen, modellwahl
 
 STANDARD = "ollama:qwen3.5:4b"
 ALL = [STANDARD, "ollama:gemma4:e4b", "llamacpp:gemma4-26b-a4b", "llamacpp:qwen4-35b", "llamacpp:bonsai-2.5-27b"]

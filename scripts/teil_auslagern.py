@@ -1,4 +1,4 @@
-"""Zieht einen Abschnitt aus brainmanager/api.py in eine eigene Datei (api_<bereich>.py).
+"""Zieht einen Abschnitt aus swipefile/api.py in eine eigene Datei (api_<bereich>.py).
 
     python scripts/teil_auslagern.py api_steuer "# ---- Steuerunterlagen" "# ---- Naechster Abschnitt" "Beschreibung fuer den Kopf der Datei" [name,der,im,kern,bleibt]
     NUR_ZEIGEN=1 python scripts/teil_auslagern.py ...     zeigt nur, was der Abschnitt vom Kern braucht und umgekehrt
@@ -10,7 +10,7 @@ python scripts/pruefen.py --browser (tests/test_schnittstelle.py und tests/ablau
 import ast, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-P = str(ROOT / "brainmanager") + "/"
+P = str(ROOT / "swipefile") + "/"
 mod, start_mark, end_mark, doc = sys.argv[1:5]; stay = set(filter(None, (sys.argv[5] if len(sys.argv) > 5 else "").split(",")))
 src = open(P + "api.py", encoding="utf-8").read(); lines = src.split("\n")
 A = next(i for i, l in enumerate(lines) if l.startswith(start_mark)) + 1          # 1-basiert, erste Zeile des Abschnitts

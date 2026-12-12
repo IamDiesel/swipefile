@@ -6,9 +6,9 @@ umgebung.einrichten("termine")
 umgebung.datenbank()
 import os, json
 from fastapi.testclient import TestClient
-from brainmanager import api
-from brainmanager.core import aufgaben, vertraege, vorgaenge, adressen
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core import aufgaben, vertraege, vorgaenge, adressen
+from swipefile.core.db import connect
 n = {"ok": 0, "fehl": 0}
 def ok(cond, text):
     n["ok" if cond else "fehl"] += 1; print(("OK   " if cond else "FEHL ") + text)

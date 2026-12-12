@@ -3,10 +3,10 @@ import json
 
 import pytest
 
-from brainmanager.core import konten
-from brainmanager.core.modules import load_modules
-from brainmanager.modules.kalender import google, kalender
-from brainmanager.modules.mail import imap
+from swipefile.core import konten
+from swipefile.core.modules import load_modules
+from swipefile.modules.kalender import google, kalender
+from swipefile.modules.mail import imap
 
 
 @pytest.fixture(autouse=True)

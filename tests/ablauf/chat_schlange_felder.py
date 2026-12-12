@@ -6,9 +6,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tests.hilfen import umgebung
 umgebung.einrichten("chatfelder")
 umgebung.datenbank()
-from brainmanager import api, api_chat, api_schlange
-from brainmanager.core import kischlange
-from brainmanager.core.db import connect
+from swipefile import api, api_chat, api_schlange
+from swipefile.core import kischlange
+from swipefile.core.db import connect
 api._prepare_all = lambda: None; api._mail_due = lambda: False
 api_schlange._ki_kick = lambda: None   # kein Arbeiter: der Test holt den Auftrag selbst ab
 ok = 0

@@ -10,10 +10,10 @@ shutil.rmtree(str(umgebung.WORK / "export-test"), ignore_errors=True)
 sys.path.insert(0, str(umgebung.ROOT / "tests"))
 from test_anhaenge import pdf
 from fastapi.testclient import TestClient
-from brainmanager import api
-from brainmanager.core import anhaenge, archiv, aufgaben, steuer, importdienst
-from brainmanager.core.db import connect
-from brainmanager.core.models import Attachment, Entry
+from swipefile import api
+from swipefile.core import anhaenge, archiv, aufgaben, steuer, importdienst
+from swipefile.core.db import connect
+from swipefile.core.models import Attachment, Entry
 ok = lambda cond, text: print(("OK   " if cond else "FEHL ") + text)
 api.app.dependency_overrides[api.login] = lambda: "test"; api._mail_due = lambda: False; api._prepare_all = lambda: None; api.api_import._kick_import = lambda: None
 client = TestClient(api.app)

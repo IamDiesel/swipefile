@@ -8,9 +8,9 @@ from tests.hilfen import umgebung
 umgebung.einrichten("chateintraege")
 umgebung.datenbank()
 from fastapi.testclient import TestClient
-from brainmanager import api
-from brainmanager.core import auftrag, gespraeche, vertraege, vorgaenge
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core import auftrag, gespraeche, vertraege, vorgaenge
+from swipefile.core.db import connect
 api._prepare_all = lambda: None; api._mail_due = lambda: False; api.api_sicherung._backup_due = lambda: False
 api.app.dependency_overrides[api.login] = lambda: "test"
 c = TestClient(api.app); ok = 0

@@ -1,6 +1,6 @@
 # Wissen: was sich die KI merkt
 
-BrainManager hat einen Wissensspeicher für dauerhafte Tatsachen über dich und deine
+swipefile hat einen Wissensspeicher für dauerhafte Tatsachen über dich und deine
 Angelegenheiten, etwa „Der Vermieter ist nur per Brief erreichbar“ oder „Zählerstände gehen über
 das Kundenportal“. Die KI liest dafür nie das ganze Archiv neu ein.
 
@@ -15,7 +15,7 @@ Nichts wird ohne deine Bestätigung gemerkt.
 
 ## Wie es benutzt wird
 
-Zu jeder Anfrage sucht BrainManager die wenigen Einträge heraus, die zum Thema passen, und gibt
+Zu jeder Anfrage sucht swipefile die wenigen Einträge heraus, die zum Thema passen, und gibt
 nur diese mit: im Chat zur Nachricht, beim Vorbereiten einer Karte zum Schreiben. Gesucht wird
 über das Stichwort, gemeinsame Wörter und, wenn die lokale KI läuft, über die Bedeutung
 (Einbettungen mit dem lokalen Modell). Einträge mit „Immer mitgeben“ sind jedes Mal dabei; nimm
@@ -55,7 +55,7 @@ in der lokalen Datenbank.
 ## Fragen ans Archiv
 
 Der Wissensspeicher hält nur kurze Tatsachen. Was in deinen Briefen und Mails steht, findet der
-Chat („Frag die KI“) über das Archiv: Zu jeder Nachricht sucht BrainManager die passenden
+Chat („Frag die KI“) über das Archiv: Zu jeder Nachricht sucht swipefile die passenden
 Textstellen heraus und gibt sie dem Modell mit. Die Antwort nennt ihre Quellen als Nummern, und
 darunter stehen die Schreiben zum Öffnen. Findet sich nichts, sagt das Modell das.
 

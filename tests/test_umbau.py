@@ -1,5 +1,5 @@
 """Abgelegten Scan nachtraeglich anders trennen: was bleibt, was ersetzt wird, wohin die Aufgaben gehen."""
-from brainmanager.core import umbau
+from swipefile.core import umbau
 
 
 def _old(*parts):

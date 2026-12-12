@@ -2,9 +2,9 @@ import json
 
 import httpx
 
-from brainmanager.ai import messung, ollama
-from brainmanager.ai.llamacpp import LlamaCppProvider
-from brainmanager.ai.ollama import OllamaProvider
+from swipefile.ai import messung, ollama
+from swipefile.ai.llamacpp import LlamaCppProvider
+from swipefile.ai.ollama import OllamaProvider
 
 
 def test_summary_per_model():
@@ -26,7 +26,7 @@ def test_summary_per_model():
 
 def test_ollama_sends_keep_alive_and_context_from_settings(monkeypatch, tmp_path):
     monkeypatch.setenv("BM_EINSTELLUNGEN_DATEI", str(tmp_path / "e.json"))
-    from brainmanager.core import einstellungen
+    from swipefile.core import einstellungen
     seen = []
 
     def handler(request):

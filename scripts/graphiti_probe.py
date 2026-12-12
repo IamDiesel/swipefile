@@ -1,11 +1,11 @@
-"""Probelauf: Taugt Graphiti als Tatsachen-Graph fuer BrainManager, mit den lokalen Modellen?
+"""Probelauf: Taugt Graphiti als Tatsachen-Graph fuer swipefile, mit den lokalen Modellen?
 
 Liest eine Handvoll Briefe als Episoden ein (Steckbrief und Kurzfassung, nie das ganze Dokument),
 misst Zeit, Fehler und was dabei an Knoten und Tatsachen entsteht, stellt Probefragen und prueft,
-ob die Trennung nach Kategorien haelt. Aendert nichts an BrainManager; der Graph liegt in einer
+ob die Trennung nach Kategorien haelt. Aendert nichts an swipefile; der Graph liegt in einer
 eigenen Datenbank (docker-compose.graphiti.yml) und laesst sich jederzeit wegwerfen.
 
-Im Container von BrainManager starten (siehe docs/graphiti-probelauf.md):
+Im Container von swipefile starten (siehe docs/graphiti-probelauf.md):
 
   python scripts/graphiti_probe.py --trocken              zeigt nur, was eingelesen wuerde
   python scripts/graphiti_probe.py --anzahl 30            Probelauf mit 30 Briefen
@@ -28,7 +28,7 @@ from pathlib import Path
 os.environ.setdefault("GRAPHITI_TELEMETRY_ENABLED", "false")   # keine Nutzungsdaten an den Hersteller
 os.environ.setdefault("SEMAPHORE_LIMIT", "1")                   # ein lokales Modell: nichts parallel
 
-from brainmanager.core.db import connect  # noqa: E402
+from swipefile.core.db import connect  # noqa: E402
 
 QUESTIONS = ["Bei welcher Versicherung habe ich eine Haftpflicht und was kostet sie?",
              "Wie hat sich mein Beitrag über die Zeit verändert?",
@@ -75,7 +75,7 @@ def build(args):
                               structured_output_mode=args.struktur)
     embedder = OpenAIEmbedder(OpenAIEmbedderConfig(api_key="lokal", embedding_model=args.einbettung,
                                                    embedding_dim=1024, base_url=args.embed))
-    return Graphiti(graph_driver=FalkorDriver(host=args.graph, port=6379, database="brainmanager_probe"),
+    return Graphiti(graph_driver=FalkorDriver(host=args.graph, port=6379, database="swipefile_probe"),
                     llm_client=llm, embedder=embedder, cross_encoder=NoRerank(), max_coroutines=1)
 
 

@@ -9,7 +9,7 @@ Zwei Werkzeuge, beide auf dem Rechner mit der Grafikkarte:
   demselben Auftrag wie im Betrieb. Mit `--erwartet datei.json` (Paperless-ID → richtiger Beitrag) zählt der Bericht
   aus, wie oft ein Modell richtig liegt. Die Berichte enthalten Auszüge aus den Schreiben und bleiben im Datenordner.
 
-Der Messserver lauscht auf Port 9932, damit BrainManager ihm keine Anfragen schickt. Die Modell-Server (9931, 9933)
+Der Messserver lauscht auf Port 9932, damit swipefile ihm keine Anfragen schickt. Die Modell-Server (9931, 9933)
 sind währenddessen aus, sonst teilen sich zwei Modelle die Grafikkarte.
 
 ```

@@ -1,4 +1,4 @@
-from brainmanager.core.absender import distinctive_tokens, norm_key, similar
+from swipefile.core.absender import distinctive_tokens, norm_key, similar
 
 
 def test_norm_key_ignores_legal_form_and_punctuation():

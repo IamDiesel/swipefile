@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tests.hilfen import umgebung   # noqa: E402
 
-WEB = ROOT / "brainmanager" / "web"
+WEB = ROOT / "swipefile" / "web"
 ESLINT = "eslint@9.39.1"
 # Namen, die nur von aussen gebraucht werden: aus der Seite (index.html) oder aus den Browsertests
 FROM_OUTSIDE = ()

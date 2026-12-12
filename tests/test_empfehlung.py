@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from brainmanager.core.empfehlung import (also_tax, describe, discuss, normalize, recommend,
+from swipefile.core.empfehlung import (also_tax, describe, discuss, normalize, recommend,
                                           steps_from_advice, to_ics)
 
 TODAY = date(2026, 11, 30)
@@ -150,7 +150,7 @@ def _rec(**fields):
 
 
 def test_quote_must_be_in_the_letter():
-    from brainmanager.core.empfehlung import quoted
+    from swipefile.core.empfehlung import quoted
     letter = "Sehr geehrter Herr M.,\nbitte überweisen Sie den Betrag von 120,00 EUR\nbis zum 15.12.2026 auf unser Konto."
     assert quoted("Bitte überweisen Sie den Betrag von 120,00 EUR bis zum 15.12.2026", letter)   # Zeilenumbruch, Gross/Klein egal
     assert quoted("bitte überweisen Sie den Betrag von 120,00 EUR bis zum 15.12.2026 auf unser Kont0", letter)   # ein Lesefehler
@@ -159,7 +159,7 @@ def test_quote_must_be_in_the_letter():
 
 
 def test_action_without_proof_becomes_a_note():
-    from brainmanager.core.empfehlung import ground
+    from swipefile.core.empfehlung import ground
     letter = "Ihre Werte sind unauffällig. Gegen diesen Bescheid können Sie innerhalb eines Monats Widerspruch einlegen."
     kept = ground(_rec(beleg="Ihre Werte sind unauffällig"), letter)
     assert kept["aktion"] == "todo"                                    # der Satz steht da: Die Karte bleibt
@@ -174,7 +174,7 @@ def test_action_without_proof_becomes_a_note():
 
 def test_the_app_finds_the_demanding_sentence_when_the_model_did_not_quote_it():
     # kleine Modelle schlagen das Richtige vor, lassen den Beleg aber leer: Dann sucht die App den Satz selbst
-    from brainmanager.core.empfehlung import demand_sentence, ground
+    from swipefile.core.empfehlung import demand_sentence, ground
     bill = "Abrechnung 2025.\nEs ergibt sich eine Nachzahlung von 312,40 EUR. Wir bitten um Überweisung bis zum 31.12.2026 auf das Mietkonto.\nMit freundlichen Grüßen"
     kept = ground(_rec(beleg=""), bill)
     assert kept["aktion"] == "todo" and kept["beleg"].startswith("Wir bitten um Überweisung bis zum 31.12.2026") and kept["beleg_von"] == "app"
@@ -190,7 +190,7 @@ def test_the_app_finds_the_demanding_sentence_when_the_model_did_not_quote_it():
 
 
 def test_an_appointment_is_proven_by_its_date_in_the_letter():
-    from brainmanager.core.empfehlung import ground
+    from swipefile.core.empfehlung import ground
     confirm = "Wir bestätigen Ihren Termin zur Untersuchung:\n\nMittwoch, 16.12.2026, 08:40 Uhr\nPraxis am Park"
     event = lambda day: _rec(aktion="termin", titel="MRT", termin={"titel": "MRT", "datum": day, "uhrzeit": "08:40", "notiz": ""})
     assert ground(event("2026-12-16"), confirm)["aktion"] == "termin" and ground(event("2026-12-16"), confirm)["beleg"] == "Mittwoch, 16.12.2026, 08:40 Uhr"
@@ -202,7 +202,7 @@ def test_an_appointment_is_proven_by_its_date_in_the_letter():
 
 
 def test_advertising_never_becomes_a_task_and_one_marketing_line_is_not_advertising():
-    from brainmanager.core.empfehlung import advert, ground
+    from swipefile.core.empfehlung import advert, ground
     ad = ("WICHTIGE MITTEILUNG. Für Sie wurde ein Sonderkontingent reserviert. Rufen Sie bitte bis zum 10.12.2026 unsere kostenlose Servicenummer an "
           "oder senden Sie die Antwortkarte zurück. Dieses Angebot ist unverbindlich. Wir sind ein unabhängiger Vermittler.")
     assert advert(ad)
@@ -218,7 +218,7 @@ def test_advertising_never_becomes_a_task_and_one_marketing_line_is_not_advertis
 
 
 def test_a_downgraded_card_keeps_what_belongs_to_the_tax_return():
-    from brainmanager.core.empfehlung import ground
+    from swipefile.core.empfehlung import ground
     receipt = "Wir bestätigen Ihre Spende von 120,00 EUR vom 05.11.2026. Herzlichen Dank."
     rec = normalize({"aktion": "todo", "titel": "Spende prüfen", "begruendung": "x", "steuer_vormerken": True, "todo": {"schritte": ["Ablegen"]},
                      "vormerken": {"steuerjahr": 2026, "hinweis": "Spende"}}, TODAY)
@@ -238,7 +238,7 @@ def test_recommend_checks_proof_unless_you_asked_for_the_change():
 # ---- eine Karte, mehrere Schritte ----------------------------------------------------------------
 
 def test_extra_steps_need_a_real_action_and_their_content():
-    from brainmanager.core.empfehlung import actions_of
+    from swipefile.core.empfehlung import actions_of
     both = normalize({"aktion": "termin", "titel": "Kontrolltermin", "zusatz": ["email", "termin", "email", "todo", "quatsch"],
                       "termin": {"datum": "2026-12-07", "uhrzeit": "09:30"},
                       "email": {"an": "praxis@example.org", "betreff": "Terminbestätigung", "text": "Ich komme."}}, TODAY)
@@ -251,7 +251,7 @@ def test_extra_steps_need_a_real_action_and_their_content():
 
 
 def test_execute_records_every_step():
-    from brainmanager.core import aufgaben
+    from swipefile.core import aufgaben
 
     class Conn:
         def execute(self, sql, params=None):
@@ -321,7 +321,7 @@ def _filed():
 
 
 def test_a_premium_increase_with_special_cancellation_right_becomes_a_card():
-    from brainmanager.core.empfehlung import notice
+    from swipefile.core.empfehlung import notice
     text = ("Sehr geehrter Herr Beispiel,\nzum 01.01.2027 passen wir den Beitrag Ihrer Hausratversicherung an. "
             "Ihr Beitrag steigt von 12,40 EUR auf 13,90 EUR monatlich. "
             "Wegen der Beitragserhöhung haben Sie ein Sonderkündigungsrecht bis zum 31.12.2026. Mit freundlichen Grüßen")
@@ -337,7 +337,7 @@ def test_a_premium_increase_with_special_cancellation_right_becomes_a_card():
 
 
 def test_a_requested_offer_that_expires_becomes_a_card():
-    from brainmanager.core.empfehlung import notice
+    from swipefile.core.empfehlung import notice
     text = ("Vielen Dank für Ihre Anfrage. Gern bieten wir Ihnen die Dachrinne für 1.480,00 EUR an. "
             "Dieses Angebot ist gültig bis 15.01.2027. Mit freundlichen Grüßen")
     card = notice(_filed(), text)
@@ -350,7 +350,7 @@ def test_a_requested_offer_that_expires_becomes_a_card():
 def test_a_deadline_counted_from_receipt_is_worked_out():
     from datetime import date
 
-    from brainmanager.core.empfehlung import notice
+    from swipefile.core.empfehlung import notice
     text = ("Ab dem 01.02.2027 erhöht sich Ihr Beitrag auf 48,30 EUR. Sie können den Vertrag innerhalb eines Monats nach Zugang "
             "dieser Mitteilung kündigen; dieses Sonderkündigungsrecht gilt zum Zeitpunkt der Erhöhung.")
     card = notice(_filed(), text, date(2026, 12, 8))

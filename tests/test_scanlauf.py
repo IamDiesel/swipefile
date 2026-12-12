@@ -3,7 +3,7 @@ import io
 from PIL import Image
 from pypdf import PdfReader, PdfWriter
 
-from brainmanager.core import scanlauf
+from swipefile.core import scanlauf
 
 LETTER = "Sehr geehrter Herr Mustermann, hiermit erhalten Sie Ihre Abrechnung für das Jahr."
 

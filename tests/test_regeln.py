@@ -2,7 +2,7 @@
 
 import pytest
 
-from brainmanager.core import regeln
+from swipefile.core import regeln
 
 
 class FakeConn:

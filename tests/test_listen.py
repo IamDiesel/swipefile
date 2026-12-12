@@ -1,6 +1,6 @@
 from datetime import date
 
-from brainmanager.core import listen
+from swipefile.core import listen
 
 TODAY = date(2026, 12, 7)
 CATS = ["Versicherung", "Rente", "Steuer", "Gesundheit", "Bank", "Wohnen", "Fahrzeug", "Arbeit", "Familie", "Verein", "Behoerde", "Sonstiges"]

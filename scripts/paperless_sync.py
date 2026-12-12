@@ -2,10 +2,10 @@
 Schlagworte, Datum, Ablagepfad).   .venv\\Scripts\\python scripts\\paperless_sync.py
 """
 
-from brainmanager.config import Settings
-from brainmanager.core.db import connect
-from brainmanager.modules.briefe.paperless import PaperlessClient
-from brainmanager.modules.briefe.steckbrief import Steckbrief
+from swipefile.config import Settings
+from swipefile.core.db import connect
+from swipefile.modules.briefe.paperless import PaperlessClient
+from swipefile.modules.briefe.steckbrief import Steckbrief
 
 COLUMNS = ["paperless_id", "titel", "absender", "dokumenttyp", "kategorie", "datum",
            "betrag_eur", "frist", "kennzeichen", "schlagworte", "kurzfassung", "handlung"]

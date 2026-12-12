@@ -1,4 +1,4 @@
-"""Prueft BrainManager in einem Lauf: Unit-Tests, die Skripte der Oberflaeche (statisch, braucht Node), Ablauftests gegen die
+"""Prueft swipefile in einem Lauf: Unit-Tests, die Skripte der Oberflaeche (statisch, braucht Node), Ablauftests gegen die
 Testdatenbank, auf Wunsch die Oberflaeche im Browser.
 
     python scripts/pruefen.py                 Unit-Tests und Ablauftests
@@ -6,9 +6,9 @@ Testdatenbank, auf Wunsch die Oberflaeche im Browser.
     python scripts/pruefen.py --nur notiz     nur Tests, deren Name "notiz" enthaelt
     python scripts/pruefen.py --ohne-unit     die Unit-Tests ueberspringen
 
-Im Container des Dienstes:   docker compose exec brainmanager python scripts/pruefen.py
+Im Container des Dienstes:   docker compose exec swipefile python scripts/pruefen.py
 
-Die Ablauf- und Browsertests arbeiten nie mit echten Daten: Sie legen sich eine eigene Datenbank an (brainmanager_test,
+Die Ablauf- und Browsertests arbeiten nie mit echten Daten: Sie legen sich eine eigene Datenbank an (swipefile_test,
 bei jedem Lauf neu), eigene Einstellungen in einem Arbeitsordner, ohne Konten, Schluessel und erreichbare KI
 (tests/hilfen/umgebung.py). Der echte Dienst laeuft dabei unberuehrt weiter.
 """

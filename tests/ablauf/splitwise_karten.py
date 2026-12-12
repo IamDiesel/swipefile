@@ -7,8 +7,8 @@ umgebung.datenbank()
 import os, sys, json, subprocess, httpx
 subprocess.run([sys.executable, str(umgebung.ROOT / "tests/hilfen/saat_zahlungen.py")], check=True, capture_output=True)
 from fastapi.testclient import TestClient
-from brainmanager import api
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core.db import connect
 F = umgebung.SPLITWISE_URL
 api._prepare_all = lambda: None; api._mail_due = lambda: False; api.api_sicherung._backup_due = lambda: False
 api.app.dependency_overrides[api.login] = lambda: "test"

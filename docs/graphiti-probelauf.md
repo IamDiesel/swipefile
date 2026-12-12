@@ -5,7 +5,7 @@ wie er gestartet wird und woran wir entscheiden.
 
 ## Worum es geht
 
-BrainManager kann heute suchen („Frag dein Archiv“, siehe [wissen.md](wissen.md)) und sich
+swipefile kann heute suchen („Frag dein Archiv“, siehe [wissen.md](wissen.md)) und sich
 bestätigte Tatsachen merken. Was fehlt, sind Tatsachen über die Zeit, die niemand von Hand
 einträgt: „Beitrag Hausrat seit 01.01.2027 9,80 EUR, vorher 9,20 EUR“, „Hausverwaltung ist seit
 2025 Nordblick“. [Graphiti](https://github.com/getzep/graphiti) baut dafür einen Graphen aus
@@ -41,14 +41,14 @@ Probelaufs.
 ## Starten (auf dem Heim-PC)
 
 Der Probelauf lädt ein Docker-Abbild (FalkorDB) und ein Python-Paket herunter und läuft mit dem
-großen lokalen Modell. Er ändert nichts an BrainManager.
+großen lokalen Modell. Er ändert nichts an swipefile.
 
 ```
 cd C:\Users\<Name>\Documents\Github\BrainManager
 docker compose -f docker-compose.yml -f docker-compose.graphiti.yml up -d falkordb
-docker compose exec brainmanager pip install -q "graphiti-core[falkordb]"
-docker compose exec brainmanager python scripts/graphiti_probe.py --trocken
-docker compose exec brainmanager python scripts/graphiti_probe.py --anzahl 30
+docker compose exec swipefile pip install -q "graphiti-core[falkordb]"
+docker compose exec swipefile python scripts/graphiti_probe.py --trocken
+docker compose exec swipefile python scripts/graphiti_probe.py --anzahl 30
 ```
 
 - `--trocken` zeigt nur, welche Schreiben in welchen Namensraum kämen.
@@ -79,10 +79,10 @@ also für 30 Schreiben gut eine Stunde oder mehr. Währenddessen ist das große 
   Zusammenfassung einer Firma oder Person schreibt die KI aus allem, was sie darüber weiß, und
   würde Gesperrtes und Freies vermischen. Preis der Trennung: Dieselbe Firma ist in jedem
   Namensraum ein eigener Knoten.
-- **Eine Tür.** Graphiti wird nur von BrainManager angesprochen, nie direkt von Claude. Die
+- **Eine Tür.** Graphiti wird nur von swipefile angesprochen, nie direkt von Claude. Die
   mitgelieferten Server von Graphiti haben keine Anmeldung, und die Dokumentation sagt selbst, dass
   ein Namensraum-Filter keine Zugriffskontrolle ersetzt. Schwärzen und gesperrte Kategorien bleiben
-  in BrainManager.
+  in swipefile.
 - **Keine Nutzungsdaten nach außen.** Graphiti sammelt in der Vorgabe anonyme Nutzungsdaten; das
   Skript schaltet das ab (`GRAPHITI_TELEMETRY_ENABLED=false`), der Einbau ebenso.
 - **Im Chat.** Zu jeder Nachricht kommen dann zwei Dinge mit: Textstellen aus dem Archiv (wie

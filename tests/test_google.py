@@ -5,8 +5,8 @@ from urllib.parse import parse_qs, urlparse
 import httpx
 import pytest
 
-from brainmanager.modules.kalender import google, kalender
-from brainmanager.modules.kalender.caldav import CalendarError
+from swipefile.modules.kalender import google, kalender
+from swipefile.modules.kalender.caldav import CalendarError
 
 CONFIG = google.GoogleConfig(client_id="cid", client_secret="geheim",
                              redirect="http://localhost:8020/api/google/callback")

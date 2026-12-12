@@ -9,8 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tests.hilfen import umgebung
 umgebung.einrichten("nachtragen")
 umgebung.datenbank()
-from brainmanager.core import aufgaben
-from brainmanager.core.db import connect
+from swipefile.core import aufgaben
+from swipefile.core.db import connect
 ok = 0
 def check(cond, label):
     global ok

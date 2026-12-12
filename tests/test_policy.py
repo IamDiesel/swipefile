@@ -1,6 +1,6 @@
 from datetime import date
 
-from brainmanager.core.policy import Pseudonyms, cloud_view, redact
+from swipefile.core.policy import Pseudonyms, cloud_view, redact
 
 
 def test_redact_removes_identifiers_keeps_dates_and_amounts():
@@ -70,7 +70,7 @@ def test_pseudonyms_ignore_hallucinated_entities():
 
 
 def test_master_switch_beats_every_release(tmp_path, monkeypatch):
-    from brainmanager.core import einstellungen, policy
+    from swipefile.core import einstellungen, policy
 
     monkeypatch.setenv("BM_EINSTELLUNGEN_DATEI", str(tmp_path / "e.json"))
     monkeypatch.setenv("BM_KATEGORIEN_DATEI", str(tmp_path / "k.json"))
@@ -88,7 +88,7 @@ def test_master_switch_beats_every_release(tmp_path, monkeypatch):
 
 
 def test_settings_are_grouped_and_default_off():
-    from brainmanager.core import chatmodelle, policy
+    from swipefile.core import chatmodelle, policy
 
     items = [*policy.core_settings(), *chatmodelle.settings()]
     assert all(not item["standard"] for item in items)
@@ -97,7 +97,7 @@ def test_settings_are_grouped_and_default_off():
 
 
 def test_knowledge_has_three_levels(tmp_path, monkeypatch):
-    from brainmanager.core import einstellungen, policy
+    from swipefile.core import einstellungen, policy
 
     monkeypatch.setenv("BM_EINSTELLUNGEN_DATEI", str(tmp_path / "e.json"))
     assert policy.knowledge_mode() == "lokal" and policy.claude_reads_knowledge() == ""
@@ -115,8 +115,8 @@ def test_knowledge_has_three_levels(tmp_path, monkeypatch):
 def test_every_list_in_an_answer_schema_has_an_upper_bound():
     """Ohne maxItems darf ein Modell eine Liste endlos fuellen: Gemma 4 26B schrieb "email" in Schleife, bis die
     Antwort abgeschnitten und unlesbar war. Gilt fuer jedes Schema, das an ein Modell geht."""
-    from brainmanager.core import auftrag, empfehlung, policy, vertraege
-    from brainmanager.modules.briefe import splitter, steckbrief
+    from swipefile.core import auftrag, empfehlung, policy, vertraege
+    from swipefile.modules.briefe import splitter, steckbrief
 
     def unbounded(node, path=""):
         if isinstance(node, dict):

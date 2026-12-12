@@ -6,7 +6,7 @@ und als JSON-Zeile in messreihe.jsonl im Modellordner.
   powershell -ExecutionPolicy Bypass -File scripts\modell_messen.ps1 -Datei Qwen3.6-35B-A3B-Q4_K_M.gguf -Name moe-alle -Zusatz "-ngl 99 -cmoe"
   powershell -ExecutionPolicy Bypass -File scripts\modell_messen.ps1 -Datei ... -Name auto          (ohne -Zusatz: der Server verteilt selbst)
 
-Der Messserver lauscht auf einem eigenen Port (9932), damit BrainManager ihm keine Anfragen schickt. Beendet wird nur
+Der Messserver lauscht auf einem eigenen Port (9932), damit swipefile ihm keine Anfragen schickt. Beendet wird nur
 der Server, den dieser Lauf gestartet hat. Die Modell-Server (9931, 9933) sollten waehrenddessen aus sein, sonst teilen
 sich zwei Modelle die Grafikkarte:  scripts\modellserver_starten.ps1 -Stoppen   und danach wieder   -Waechter
 #>
@@ -79,7 +79,7 @@ try {
   $zeile.gelesen_mb_beim_erzeugen = [int](((Get-CimInstance Win32_Process -Filter "ProcessId=$($p.Id)").ReadTransferCount - $io0) / 1MB)   # Lesezugriffe auf die Platte (Tabelle von Qwen 4)
   $m = $r.choices[0].message; $antwort = "" + $m.content; if (-not $antwort.Trim()) { $antwort = "[denkt] " + $m.reasoning_content }
   $zeile.antwort = $antwort.Substring(0, [Math]::Min(120, $antwort.Length)).Replace("`n", " ")
-  # 3. Einlesen: ein anderer langer Brief, kurze Antwort (so sehen die Auftraege von BrainManager aus)
+  # 3. Einlesen: ein anderer langer Brief, kurze Antwort (so sehen die Auftraege von swipefile aus)
   $r2 = Frage (& $brief 2) 60
   $zeile.einlesen_tok_s = [Math]::Round($r2.timings.prompt_per_second, 1); $zeile.eingelesen = $r2.timings.prompt_n; $zeile.erzeugen2_tok_s = [Math]::Round($r2.timings.predicted_per_second, 2)
   $zeile.vram_nachher_mb = [int](((nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits) | Select-Object -First 1).Trim())

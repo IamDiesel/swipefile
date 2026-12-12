@@ -8,9 +8,9 @@ from tests.hilfen import umgebung
 umgebung.einrichten("erinnerung")
 umgebung.datenbank()
 from fastapi.testclient import TestClient
-from brainmanager import api, api_einstellungen
-from brainmanager.core import aufgaben, einstellungen, erinnerung, vertraege
-from brainmanager.core.db import connect
+from swipefile import api, api_einstellungen
+from swipefile.core import aufgaben, einstellungen, erinnerung, vertraege
+from swipefile.core.db import connect
 api._prepare_all = lambda: None; api._mail_due = lambda: False; api.api_sicherung._backup_due = lambda: False
 api.app.dependency_overrides[api.login] = lambda: "test"
 c = TestClient(api.app); ok = 0
@@ -35,7 +35,7 @@ with connect() as conn:
 delta = {key: found[key] - base[key] for key in ("karten", "fristen", "ueberfaellig", "heute")}
 check(delta == {"karten": 2, "fristen": 1, "ueberfaellig": 1, "heute": 1}, (found, base))
 subject, text = erinnerung.compose({"karten": 2, "fristen": 1, "naechste": T + timedelta(days=5), "ueberfaellig": 1, "heute": 1}, T)
-check(subject == "BrainManager: 2 Karten warten, nächste Frist 15.12., 1 überfällig", subject)
+check(subject == "swipefile: 2 Karten warten, nächste Frist 15.12., 1 überfällig", subject)
 check("warten 2 Karten" in text and "die nächste am 15.12.2026 (in 5 Tagen)" in text, text)
 check("Erinnerungstest" not in erinnerung.compose(found, T)[1], "keine titel in der mail")
 sent = []

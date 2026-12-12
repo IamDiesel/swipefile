@@ -1,5 +1,5 @@
 """Verdichten statt abschneiden: die passenden Saetze im Wortlaut, feste Angaben bleiben, Reihenfolge bleibt."""
-from brainmanager.core import verdichten
+from swipefile.core import verdichten
 
 FILLER = "Wir danken Ihnen fuer Ihr Vertrauen und stehen Ihnen gerne zur Verfuegung."
 LETTER = ("Muster Versicherung AG. Beitragsanpassung Ihrer Hausratversicherung. "

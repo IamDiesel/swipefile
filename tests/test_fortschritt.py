@@ -4,9 +4,9 @@ import json
 import httpx
 import pytest
 
-from brainmanager.ai import fortschritt, ollama
-from brainmanager.ai.base import ProviderUnavailable
-from brainmanager.ai.ollama import OllamaProvider
+from swipefile.ai import fortschritt, ollama
+from swipefile.ai.base import ProviderUnavailable
+from swipefile.ai.ollama import OllamaProvider
 
 SCHEMA = {"type": "object", "properties": {"antwort": {"type": "string"}}, "required": ["antwort"]}
 
@@ -160,7 +160,7 @@ def delta(**fields):
 
 
 def big(handler):
-    from brainmanager.ai.llamacpp import LlamaCppProvider
+    from swipefile.ai.llamacpp import LlamaCppProvider
     seen = []
 
     def serve(request):

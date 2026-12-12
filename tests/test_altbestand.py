@@ -1,6 +1,6 @@
 from datetime import date
 
-from brainmanager.core import altbestand
+from swipefile.core import altbestand
 
 
 def make(tmp_path):
@@ -48,7 +48,7 @@ def test_only_old_archive_documents_skip_the_card():
 
 
 def test_prepare_files_old_archive_documents_without_asking_the_ai():
-    from brainmanager.core import aufgaben
+    from swipefile.core import aufgaben
 
     class Conn:
         def __init__(self): self.sql = []

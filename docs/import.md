@@ -9,7 +9,7 @@ Die Originale bleiben immer, wo sie sind.
 |---|---|---|
 | Hochladen | einzelne PDFs und Fotos, auch vom Handy | Dateien auswählen, hineinziehen, mit Strg+V einfügen oder fotografieren. Mehrere Fotos werden auf Wunsch ein Dokument (jedes Foto eine Seite). |
 | Ordner übernehmen | vorhandene Ablagen auf dem Gerät | „Ordner auswählen …“ öffnet den Auswahldialog. Danach Unterordner und Dateien einzeln ankreuzen, je Oberordner eine Kategorie festlegen und übernehmen. Der Browser überträgt nur die Auswahl; schon Übernommenes wird vorher erkannt und nicht noch einmal übertragen. |
-| Teilen vom Handy | aus anderen Apps heraus | BrainManager als App installieren; PDFs und Fotos landen im Import, Text und Links im Chat. Braucht https und Android. |
+| Teilen vom Handy | aus anderen Apps heraus | swipefile als App installieren; PDFs und Fotos landen im Import, Text und Links im Chat. Braucht https und Android. |
 
 Übernommen werden PDF, JPG, PNG und TIFF.
 
@@ -58,7 +58,7 @@ du den Ordner noch einmal: Übertragen wird dann nur der Rest.
 
 Zusätzlich kann der Dienst einen Ordner auf dem Server selbst durchsuchen, ohne offene Seite.
 Dazu in der `.env` `BM_IMPORT_DIR=…` setzen (nur lesend eingebunden) und `docker compose up -d
-brainmanager` ausführen. Ohne Angabe gilt `<BM_DATA_DIR>/import` als Ablage zum Hineinkopieren.
+swipefile` ausführen. Ohne Angabe gilt `<BM_DATA_DIR>/import` als Ablage zum Hineinkopieren.
 Der Abschnitt erscheint in der Oberfläche nur, wenn dort etwas liegt.
 
 ## Noch nicht ausgewertet

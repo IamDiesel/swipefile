@@ -3,9 +3,9 @@ import json
 import httpx
 import pytest
 
-from brainmanager.ai.claude import ClaudeProvider
-from brainmanager.ai.ollama import OllamaProvider
-from brainmanager.core import chatmodelle, einstellungen, policy
+from swipefile.ai.claude import ClaudeProvider
+from swipefile.ai.ollama import OllamaProvider
+from swipefile.core import chatmodelle, einstellungen, policy
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 20
 

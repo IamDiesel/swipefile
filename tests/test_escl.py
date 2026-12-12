@@ -3,7 +3,7 @@ import io
 from PIL import Image
 from pypdf import PdfWriter
 
-from brainmanager.modules.briefe.escl import to_pdf_pages
+from swipefile.modules.briefe.escl import to_pdf_pages
 
 
 def test_jpeg_page_becomes_pdf_page():

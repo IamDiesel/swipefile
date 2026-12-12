@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from brainmanager.core import aufgaben, auftrag
+from swipefile.core import aufgaben, auftrag
 
 TODAY = date(2026, 12, 1)
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 50

@@ -1,7 +1,7 @@
 """Verdichtungsstufen: was automatisch gilt, und was Stufe 1, 2 und 3 im Gespraech bewirken."""
 from datetime import date
 
-from brainmanager.core import auftrag, nachschlagen, verdichtung
+from swipefile.core import auftrag, nachschlagen, verdichtung
 
 
 def test_automatic_level():

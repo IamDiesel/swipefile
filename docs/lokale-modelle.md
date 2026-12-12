@@ -1,6 +1,6 @@
 # Lokale Modelle: wer was übernimmt
 
-BrainManager rechnet mit mehreren Modellen auf dem eigenen Rechner. Welches Modell welche Aufgabe
+swipefile rechnet mit mehreren Modellen auf dem eigenen Rechner. Welches Modell welche Aufgabe
 übernimmt, stellst du unter Einstellungen, „Lokale KI“ ein. Im Gespräch sind alle wählbar.
 
 ## Aufgaben und Voreinstellung
@@ -38,7 +38,7 @@ langsamer.
 
 Auf 6 GB passt immer nur ein Modell. Teilen sich zwei die Karte, weicht eines in den Arbeitsspeicher
 aus (gemessen: Qwen 4 mit 6 statt 32 Token je Sekunde). Deshalb geht jede größere lokale Anfrage
-durch eine gemeinsame Stelle (`brainmanager/ai/grafikkarte.py`): Sie wartet, bis die laufende fertig
+durch eine gemeinsame Stelle (`swipefile/ai/grafikkarte.py`): Sie wartet, bis die laufende fertig
 ist, lässt die anderen ihr Modell entladen und rechnet dann allein. Folgen:
 
 - Wechselt die Aufgabe das Modell, lädt das neue erst: rund 45 Sekunden bei den großen, 10 bis 20
@@ -117,7 +117,7 @@ gleich schnell. Die übrigen großen Modelle bekommen aus Bildern weiter nur den
 Qwen 4 streut in rund jede zwanzigste längere deutsche Antwort einzelne chinesische Wörter ein
 (bekannter Fehler des Modells). Jede Antwort eines lokalen Modells wird deshalb geprüft: Enthält
 sie Zeichen einer fremden Schrift, die im Schreiben selbst nicht vorkommen, fragt die App einmal
-neu; bleibt es dabei, werden die Zeichen entfernt (`brainmanager/ai/schrift.py`).
+neu; bleibt es dabei, werden die Zeichen entfernt (`swipefile/ai/schrift.py`).
 
 ## Einrichten (Rechner mit Grafikkarte)
 
@@ -127,9 +127,9 @@ neu; bleibt es dabei, werden die Zeichen entfernt (`brainmanager/ai/schrift.py`)
    Datei als `C:\BrainManager\werkzeuge\modellserver-gross.ini` (bzw. `-bonsai.ini`) anpassen;
    sie hat Vorrang.
 3. In `.env`: `LLAMACPP_URL=http://host.docker.internal:9933,http://host.docker.internal:9931`,
-   dann `docker compose up -d --force-recreate brainmanager`.
+   dann `docker compose up -d --force-recreate swipefile`.
 4. Starten: `powershell -ExecutionPolicy Bypass -File scripts\modellserver_starten.ps1 -Waechter`
-   (so startet es die geplante Aufgabe „BrainManager Modell-Server“ bei der Anmeldung).
+   (so startet es die geplante Aufgabe „swipefile Modell-Server“ bei der Anmeldung).
    `-Stoppen` beendet Server und Wächter, `-Nur gross` startet nur einen.
 
 Der Wächter startet einen Server neu, wenn er sich beendet. Jeder Neustart steht in
@@ -142,5 +142,5 @@ Die Server lauschen nur auf dem eigenen Rechner (127.0.0.1) und nehmen keine Anf
 
 1. Datei laden, Abschnitt in `gross.ini` ergänzen (Name in eckigen Klammern = Kennung in der App).
 2. Mit `scripts/modell_messen.ps1` und `scripts/verstehen_messen.py` messen.
-3. Optional Name und Hinweis in `brainmanager/ai/llamacpp.py` (`MODELS`) eintragen; ohne Eintrag
+3. Optional Name und Hinweis in `swipefile/ai/llamacpp.py` (`MODELS`) eintragen; ohne Eintrag
    erscheint das Modell unter seiner Kennung.

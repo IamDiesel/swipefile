@@ -10,10 +10,10 @@ Aenderungen werden auch nach Paperless geschrieben.
 
 import sys
 
-from brainmanager.config import Settings
-from brainmanager.core import absender
-from brainmanager.core.db import connect
-from brainmanager.modules.briefe.paperless import PaperlessClient
+from swipefile.config import Settings
+from swipefile.core import absender
+from swipefile.core.db import connect
+from swipefile.modules.briefe.paperless import PaperlessClient
 
 
 def push(client, conn, doc_ids, old_names=()):

@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from brainmanager.core import archiv
+from swipefile.core import archiv
 
 
 def test_window_shows_where_the_words_are():

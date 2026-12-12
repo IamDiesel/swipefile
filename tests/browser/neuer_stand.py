@@ -4,7 +4,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tests.hilfen import umgebung
 import os, time
 from playwright.sync_api import sync_playwright
-F = str(umgebung.ROOT / "brainmanager/web/notizen.css"); orig = open(F, encoding="utf-8").read(); ok = 0; errors = []
+F = str(umgebung.ROOT / "swipefile/web/notizen.css"); orig = open(F, encoding="utf-8").read(); ok = 0; errors = []
 def check(cond, label):
     global ok
     if not cond: open(F, "w", encoding="utf-8").write(orig); print("FEHLER:", label); sys.exit(1)

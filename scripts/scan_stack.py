@@ -10,11 +10,11 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from brainmanager.ai.ollama import OllamaProvider
-from brainmanager.ai.router import AIRouter
-from brainmanager.config import Settings
-from brainmanager.modules.briefe.escl import EsclScanner
-from brainmanager.modules.briefe.pipeline import process_stack
+from swipefile.ai.ollama import OllamaProvider
+from swipefile.ai.router import AIRouter
+from swipefile.config import Settings
+from swipefile.modules.briefe.escl import EsclScanner
+from swipefile.modules.briefe.pipeline import process_stack
 
 
 def main() -> None:

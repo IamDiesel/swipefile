@@ -1,6 +1,6 @@
 from datetime import date
 
-from brainmanager.core import auftrag, wissen
+from swipefile.core import auftrag, wissen
 
 TODAY = date(2026, 12, 1)
 

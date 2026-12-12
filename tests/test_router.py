@@ -1,6 +1,6 @@
 import pytest
 
-from brainmanager.ai import AIRouter, CloudNotAllowed, DataClass
+from swipefile.ai import AIRouter, CloudNotAllowed, DataClass
 
 
 class Fake:

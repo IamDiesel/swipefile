@@ -5,11 +5,11 @@ import hashlib, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tests.hilfen import umgebung
-umgebung.einrichten("import_dateien", db="brainmanager_import_test")
+umgebung.einrichten("import_dateien", db="swipefile_import_test")
 umgebung.datenbank(neu=True)
 from fastapi.testclient import TestClient
-from brainmanager import api
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core.db import connect
 
 api._prepare_all = lambda: None; api._mail_due = lambda: False; api.api_sicherung._backup_due = lambda: False
 api.app.dependency_overrides[api.login] = lambda: "test"

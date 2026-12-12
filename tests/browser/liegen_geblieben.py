@@ -6,8 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tests.hilfen import umgebung
 from playwright.sync_api import sync_playwright
 umgebung.einrichten("browser_liegen", frisch=False)
-from brainmanager.core import aufgaben, kischlange
-from brainmanager.core.db import connect
+from swipefile.core import aufgaben, kischlange
+from swipefile.core.db import connect
 errors, ok = [], 0
 def check(cond, label):
     global ok

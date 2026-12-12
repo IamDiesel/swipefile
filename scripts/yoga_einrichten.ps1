@@ -1,4 +1,4 @@
-# Richtet eine Testinstanz von BrainManager auf diesem Rechner ein (z. B. Laptop "Yoga").
+# Richtet eine Testinstanz von swipefile auf diesem Rechner ein (z. B. Laptop "Yoga").
 # Aufruf im Projektordner:
 #   powershell -ExecutionPolicy Bypass -File scripts\yoga_einrichten.ps1
 # Voraussetzungen: Docker Desktop laeuft; fuer die lokale KI zusaetzlich Ollama mit den Modellen
@@ -34,7 +34,7 @@ for ($i = 0; $i -lt 120; $i++) {
 }
 if (-not $ready) { Write-Host "Paperless antwortet nicht. Siehe: docker compose logs paperless"; exit 1 }
 
-Step "Zugang fuer BrainManager zu Paperless (Token)"
+Step "Zugang fuer swipefile zu Paperless (Token)"
 $token = EnvValue "PAPERLESS_API_TOKEN"
 if (-not $token) {
     $admin = EnvValue "PAPERLESS_ADMIN_USER"
@@ -44,14 +44,14 @@ if (-not $token) {
     $token = $match.Matches[0].Value
     $lines = Get-Content .env | ForEach-Object { if ($_ -match "^PAPERLESS_API_TOKEN=") { "PAPERLESS_API_TOKEN=$token" } else { $_ } }
     Set-Content -Path .env -Value $lines -Encoding ascii
-    docker compose up -d brainmanager
+    docker compose up -d swipefile
     Write-Host "Token erzeugt und in .env eingetragen."
 } else { Write-Host "Token ist schon vorhanden." }
 
 Step "Tabellen anlegen"
 Start-Sleep -Seconds 20   # der Container installiert beim Start seine Pakete
 for ($i = 0; $i -lt 12; $i++) {
-    docker compose exec -T brainmanager python scripts/schema_anlegen.py
+    docker compose exec -T swipefile python scripts/schema_anlegen.py
     if ($LASTEXITCODE -eq 0) { break }
     Start-Sleep -Seconds 10
 }
@@ -75,11 +75,11 @@ if ($count -eq 0) {
 Step "Steckbriefe mit der lokalen KI erzeugen (ohne Grafikkarte dauert das einige Minuten)"
 try { Invoke-WebRequest -UseBasicParsing "http://localhost:11434/api/version" -TimeoutSec 5 | Out-Null; $ollama = $true } catch { $ollama = $false }
 if ($ollama) {
-    docker compose exec -T brainmanager python scripts/steckbriefe.py
+    docker compose exec -T swipefile python scripts/steckbriefe.py
     if ($LASTEXITCODE -ne 0) { Write-Host "Steckbriefe fehlgeschlagen. Erreicht der Container Ollama? Siehe Hinweis in der Ausgabe oben." }
 } else { Write-Host "Ollama laeuft nicht; die Steckbriefe werden uebersprungen. Die Oberflaeche funktioniert trotzdem." }
 
 Step "Fertig"
-Write-Host "BrainManager:  http://localhost:8020"
+Write-Host "swipefile:  http://localhost:8020"
 Write-Host "Paperless:     http://localhost:8010"
 Write-Host "Anmeldung: Benutzer und Passwort stehen in der Datei .env (PAPERLESS_ADMIN_USER, PAPERLESS_ADMIN_PASSWORD)."

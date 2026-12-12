@@ -5,7 +5,7 @@ from decimal import Decimal
 import httpx
 import pytest
 
-from brainmanager.modules.splitwise import splitwise
+from swipefile.modules.splitwise import splitwise
 
 
 def transport(log, *, status=200, create_errors=None):

@@ -4,8 +4,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tests.hilfen import umgebung
 umgebung.einrichten("saat_vorgang")
 import os, json
-from brainmanager.core.db import connect
-from brainmanager.core import gespraeche, vorgaenge
+from swipefile.core.db import connect
+from swipefile.core import gespraeche, vorgaenge
 with connect() as conn:
     gespraeche.ensure_schema(conn)
     conn.execute("DELETE FROM vorgang WHERE name LIKE 'UI-Vorgang%'"); conn.commit()

@@ -1,4 +1,4 @@
-# Erlaubt den Zugriff auf Paperless (8010) und BrainManager (8020) aus dem Heimnetz.
+# Erlaubt den Zugriff auf Paperless (8010) und swipefile (8020) aus dem Heimnetz.
 # Als Administrator ausfuehren. Die Regel gilt nur fuer Geraete im selben Subnetz,
 # nicht fuer das Internet.  Rueckgaengig:  Remove-NetFirewallRule -DisplayName 'BrainManager Heimnetz'
 

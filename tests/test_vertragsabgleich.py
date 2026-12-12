@@ -1,6 +1,6 @@
 from datetime import date
 
-from brainmanager.core import vertragsabgleich as va
+from swipefile.core import vertragsabgleich as va
 
 TODAY = date(2026, 12, 1)
 

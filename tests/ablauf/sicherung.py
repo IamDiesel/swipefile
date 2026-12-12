@@ -8,8 +8,8 @@ import os, sys, json, subprocess, zipfile, io, csv, shutil
 shutil.rmtree(os.environ["BM_SICHERUNG_DIR"], ignore_errors=True)
 subprocess.run([sys.executable, str(umgebung.ROOT / "tests/hilfen/saat_zahlungen.py")], check=True, capture_output=True)
 from fastapi.testclient import TestClient
-from brainmanager import api
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core.db import connect
 api._prepare_all = lambda: None; api._mail_due = lambda: False; api.api_sicherung._backup_due = lambda: False
 api.app.dependency_overrides[api.login] = lambda: "test"
 api.api_zahlungen._amazon_mails.update(laeuft=False, gesucht_ab="2026-01-01")

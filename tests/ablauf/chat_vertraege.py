@@ -6,9 +6,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tests.hilfen import umgebung
 umgebung.einrichten("chatvertraege")
 umgebung.datenbank()
-from brainmanager import api
-from brainmanager.core import einstellungen, vertraege, vorgaenge
-from brainmanager.core.db import connect
+from swipefile import api
+from swipefile.core import einstellungen, vertraege, vorgaenge
+from swipefile.core.db import connect
 api._prepare_all = lambda: None; api._mail_due = lambda: False
 ok = 0
 def check(cond, label):
