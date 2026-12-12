@@ -1,0 +1,51 @@
+# Bei jedem Push: Unit-Tests, die Skripte der Oberflaeche (statisch), Ablauftests gegen eine frische Datenbank und die Oberflaeche im Browser.
+# Dasselbe wie lokal:  python scripts/pruefen.py --browser
+name: Pruefen
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_DB: brainmanager
+          POSTGRES_USER: brainmanager
+          POSTGRES_PASSWORD: test
+        ports:
+          - 15432:5432
+        options: >-
+          --health-cmd "pg_isready -U brainmanager"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-node@v6   # fuer die statische Pruefung der Skripte (ESLint ueber npx)
+        with:
+          node-version: "22"
+      - name: Pakete
+        run: |
+          pip install -e ".[test]"
+          playwright install --with-deps chromium
+      - name: Pruefen
+        env:
+          BM_TEST_DB_HOST: 127.0.0.1
+          BM_TEST_DB_PORT: "15432"
+          BM_TEST_DB_PASSWORD: test
+        run: python scripts/pruefen.py --browser
+      - name: Protokolle bei Fehlern
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: testprotokolle
+          path: /tmp/bm-test/*.log
