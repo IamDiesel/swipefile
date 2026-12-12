@@ -1,0 +1,9 @@
+{
+  "name": "mail",
+  "title": "E-Mail",
+  "description": "Liest neue E-Mails per IMAP (nur lesend) und bereitet Aufgaben daraus vor",
+  "kind": "quelle",
+  "permissions": ["lesen"],
+  "data_class": "local_only",
+  "enabled": true
+}

@@ -1,0 +1,11 @@
+# Nur fuer den Graphiti-Probelauf (docs/graphiti-probelauf.md). Gehoert nicht zum normalen Betrieb.
+# Start:  docker compose -f docker-compose.yml -f docker-compose.graphiti.yml up -d falkordb
+# Ende:   docker compose -f docker-compose.yml -f docker-compose.graphiti.yml rm -sf falkordb
+
+services:
+  falkordb:
+    image: falkordb/falkordb:latest
+    restart: "no"
+    # kein Port nach aussen: Nur die Dienste in diesem Verbund erreichen die Graphdatenbank
+    volumes:
+      - ${BM_DATA_DIR}/graphiti-probe:/var/lib/falkordb/data

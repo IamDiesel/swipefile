@@ -1,0 +1,98 @@
+# Dienste, die BrainManager braucht. Ollama laeuft nativ unter Windows (GPU).
+# Start:  docker compose --env-file .env up -d
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: brainmanager
+      POSTGRES_USER: brainmanager
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ${BM_DATA_DIR}/postgres:/var/lib/postgresql/data
+    ports:
+      # 15432 statt 5432: Windows/Hyper-V reserviert den Bereich 5382-5481
+      - "127.0.0.1:15432:5432"
+
+  paperless-db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: paperless
+      POSTGRES_USER: paperless
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ${BM_DATA_DIR}/paperless/db:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+
+  paperless:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    restart: unless-stopped
+    depends_on: [paperless-db, redis]
+    ports:
+      # BM_BIND=0.0.0.0 oeffnet den Zugriff aus dem Heimnetz (zusaetzlich Firewall-Regel noetig)
+      - "${BM_BIND:-127.0.0.1}:8010:8000"
+    environment:
+      PAPERLESS_REDIS: redis://redis:6379
+      PAPERLESS_DBHOST: paperless-db
+      PAPERLESS_DBPASS: ${POSTGRES_PASSWORD}
+      PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRET_KEY}
+      PAPERLESS_ADMIN_USER: ${PAPERLESS_ADMIN_USER}
+      PAPERLESS_ADMIN_PASSWORD: ${PAPERLESS_ADMIN_PASSWORD}
+      PAPERLESS_OCR_LANGUAGE: deu+eng
+      PAPERLESS_OCR_LANGUAGES: deu
+      PAPERLESS_TIME_ZONE: Europe/Berlin
+      # Anmeldung auch ueber die Adresse im Heimnetz erlauben
+      PAPERLESS_CSRF_TRUSTED_ORIGINS: http://localhost:8010,http://${BM_LAN_HOST:-localhost}:8010
+      # Rueckfallebene fuer Stapel: Trennblaetter mit Patch-T-Barcode
+      PAPERLESS_CONSUMER_ENABLE_BARCODES: "true"
+    volumes:
+      - ${BM_DATA_DIR}/paperless/data:/usr/src/paperless/data
+      # Dokumentenarchiv: eigener Ort, z. B. im Dropbox-Ordner
+      - ${BM_ARCHIVE_DIR}:/usr/src/paperless/media
+      - ${BM_DATA_DIR}/paperless/export:/usr/src/paperless/export
+      # BrainManager legt getrennte Einzeldokumente hier ab
+      - ${BM_DATA_DIR}/paperless/consume:/usr/src/paperless/consume
+      # Arbeitsordner fuer die Texterkennung beim Stapel-Trennen
+      - ${BM_DATA_DIR}/work:/work
+
+  brainmanager:
+    # Eigenes Abbild mit Python, Texterkennung und Paketen (Dockerfile). Der Quelltext wird als Ordner eingebunden.
+    build: .
+    image: brainmanager-dienst
+    restart: unless-stopped
+    depends_on: [db, paperless]
+    working_dir: /app
+    volumes:
+      - .:/app
+      # lokaler Geheimnisspeicher (nicht in der Dropbox)
+      - ${BM_DATA_DIR}/secrets:/secrets
+      # Ablage fuer die einmalige Uebergabe des Claude-Schluessels
+      - ${BM_KEY_DROP_DIR:-${BM_DATA_DIR}/schluessel-ablage}:/keydrop
+      # Ordner, aus denen der Import in der Oberflaeche Unterlagen uebernehmen darf (nur lesend)
+      - ${BM_IMPORT_DIR:-${BM_DATA_DIR}/import}:/import:ro
+      # Ordner, in den die App exportiert (z. B. Steuerunterlagen eines Jahres). Frei waehlbar ueber BM_EXPORT_DIR.
+      - ${BM_EXPORT_DIR:-${BM_DATA_DIR}/export}:/export
+      # Sicherungen von BrainManager (Datenbank, Einstellungen, Anhaenge). Am besten auf einer anderen Platte.
+      - ${BM_SICHERUNG_DIR:-${BM_DATA_DIR}/sicherung}:/sicherung
+    environment:
+      BM_DB_HOST: db
+      BM_DB_PORT: "5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # Ollama laeuft nativ unter Windows
+      OLLAMA_URL: http://host.docker.internal:11434
+      # optional: llama.cpp-Server fuer ein zweites lokales Gespraechsmodell (siehe docs/bonsai.md)
+      LLAMACPP_URL: ${LLAMACPP_URL:-}
+      PAPERLESS_API_URL: http://paperless:8000
+      PAPERLESS_API_TOKEN: ${PAPERLESS_API_TOKEN:-}
+      # nur zur Anzeige: wie der Export-Ordner auf deinem Rechner heisst
+      BM_EXPORT_HOST: ${BM_EXPORT_DIR:-${BM_DATA_DIR}/export}
+      BM_SICHERUNG_HOST: ${BM_SICHERUNG_DIR:-${BM_DATA_DIR}/sicherung}
+      # optional: verschluesselt die Datei mit den Postfach- und Kalender-Zugaengen (siehe .env.example)
+      BM_KONTEN_SCHLUESSEL: ${BM_KONTEN_SCHLUESSEL:-}
+    ports:
+      - "${BM_BIND:-127.0.0.1}:8020:8000"

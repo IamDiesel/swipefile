@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<title>BrainManager</title>
+<link rel="stylesheet" href="/web/app.css">
+<link rel="stylesheet" href="/web/chat.css">
+<link rel="stylesheet" href="/web/notizen.css">
+</head>
+<body>
+<div class="shell">
+<nav class="side" aria-label="Bereiche">
+  <div class="brand">BrainManager</div>
+  <button id="tab-today" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Heute</span></button>
+  <button id="tab-inbox" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h4"/></svg><span>Eingang</span><span class="n" id="n-inbox"></span></button>
+  <button id="tab-threads" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg><span>Vorgänge</span></button>
+  <button id="tab-contracts" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg><span>Verträge</span></button>
+  <button id="tab-calendar" class="wide-only" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Kalender</span></button>
+  <button id="tab-mails" class="wide-only grouped" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/></svg><span>Mails</span></button>
+  <button id="tab-graph" class="wide-only grouped" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8.300 8 10.800 15M16.700 8.100 13.200 15M8.500 6.800h7"/></svg><span>Graph</span></button>
+  <button id="tab-tax" class="wide-only grouped" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Steuer</span></button>
+  <button id="tab-payments" class="wide-only grouped" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg><span>Zahlungen</span></button>
+  <button id="tab-splitwise" class="wide-only grouped" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg><span>Splitwise</span><span class="n" id="n-splitwise"></span></button>
+  <button id="tab-knowledge" class="wide-only grouped" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.800 1-2.500A6 6 0 0 0 12 3z"/></svg><span>Wissen</span><span class="n" id="n-knowledge"></span></button>
+  <button id="tab-ablage" class="wide-only group-tab" aria-pressed="false" data-gruppe="ablage"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.500"/><path d="M5 9v10h14V9M10 13h4"/></svg><span>Ablage</span><span class="n" id="n-ablage"></span></button>
+  <button id="tab-search" class="wide-only" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><span>Suche</span></button>
+  <button id="tab-import" class="wide-only grouped" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 19h14"/></svg><span>Import</span><span class="n" id="n-import"></span></button>
+  <span class="grow"></span>
+  <button id="tab-tools" class="wide-only group-tab" aria-pressed="false" data-gruppe="werkzeuge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 0 5 5L12 19a2.100 2.100 0 0 1-3-3l7.500-7.500a4 4 0 0 0-2-2z"/></svg><span>Werkzeuge</span><span class="n" id="n-tools"></span></button>
+  <button id="tab-accounts" class="wide-only" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Konten</span></button>
+  <button id="tab-settings" class="wide-only" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Einstellungen</span></button>
+  <button id="tab-more" class="narrow-only" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="2.6"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>Mehr</span></button>
+  <div class="side-note" id="side-note"></div>
+</nav>
+<main>
+  <div id="inbox" hidden>
+    <aside id="queue" aria-label="Stapel"></aside>
+    <div id="deck">
+      <div class="status" id="status" hidden><span class="dot"></span><span id="status-text"></span></div>
+      <button class="status ki-chip" id="ki-chip" hidden title="Zeigt, woran die KI arbeitet und was noch wartet"><span class="dot"></span><span id="ki-chip-text"></span><u>Ansehen</u></button>
+      <div id="stack"></div>
+      <div id="blank" hidden><strong>Alles entschieden</strong><span>Neue Karten erscheinen, sobald du Briefe scannst oder Mails eintreffen.</span></div>
+      <div class="swipe-legend narrow-only" id="hint"><span id="sw-no"></span><span id="sw-yes"></span></div>
+      <div class="bar" id="bar">
+        <button class="round no" id="b-no" data-kurz="Ablegen" aria-label="Nur ablegen, keine Aufgabe" title="Nur ablegen: Es entsteht keine Aufgabe, das Schreiben bleibt im Archiv (Pfeil links)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Nur ablegen</span></button>
+        <button class="round" id="b-later" data-kurz="Später" aria-label="Später wieder vorlegen" title="Später wieder vorlegen: Tag wählen (S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Später</span></button>
+        <button class="round" id="b-skip" data-kurz="Weiter" aria-label="Überspringen" title="Überspringen: ans Ende des Stapels (Leertaste)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l7 6-7 6M13 6l7 6-7 6"/></svg><span>Überspringen</span></button>
+        <button class="go" id="b-go"></button>
+      </div>
+      <p class="keys wide-only">Tasten: ← nur ablegen · → übernehmen · S später · Leertaste überspringen</p>
+    </div>
+    <aside id="cardside" aria-label="Schreiben und Gespräch zur Karte"></aside>
+  </div>
+  <button id="import-bar" hidden></button>
+  <div id="list" hidden></div>
+</main>
+</div>
+<button id="chat-fab" aria-label="KI-Chat öffnen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Frag die KI</span></button>
+<section id="chat-pop" aria-label="KI-Chat" hidden>
+  <span id="chat-size" title="Größe ziehen. Doppelklick: Standardgröße" aria-hidden="true"></span>
+  <header><span class="grip" aria-hidden="true"></span><div><b>Frag die KI</b><small id="chat-sub"></small></div>
+    <button id="chat-dock" aria-label="Chat rechts andocken" title="Als Leiste rechts andocken" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M14.5 5v14"/></svg></button>
+    <button id="chat-max" aria-label="Chat maximieren" title="Maximieren" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9V5h4M19 9V5h-4M5 15v4h4M19 15v4h-4"/></svg></button>
+    <button id="chat-min" aria-label="Chat minimieren" title="Minimieren (Esc)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></header>
+  <div id="chat-body"></div>
+</section>
+<div id="sheet-back" hidden></div>
+<section id="sheet" aria-labelledby="sheet-title" hidden>
+  <header><span class="grip" aria-hidden="true"></span><b id="sheet-title"></b>
+    <button id="sheet-close" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></header>
+  <div id="sheet-body"></div>
+</section>
+<dialog id="share">
+  <h2>Anonymisiert an eine Online-KI geben</h2>
+  <p id="share-info"></p>
+  <textarea id="share-text" aria-label="Text, der weitergegeben wird"></textarea>
+  <div class="dlg-actions">
+    <button id="share-close">Schließen</button>
+    <button id="share-copy">Text kopieren</button>
+    <button id="share-send" class="primary">An Claude senden</button>
+  </div>
+</dialog>
+<datalist id="vorgaenge"></datalist>
+<datalist id="schlagworte-alle"></datalist>
+<dialog id="docfix">
+  <h2>Dokument korrigieren</h2>
+  <p>Die Änderung gilt in BrainManager und wird nach Paperless übernommen.</p>
+  <form class="form" id="docfix-form">
+    <label class="wide">Titel<input name="titel" required></label>
+    <label class="wide">Kategorie<select name="kategorie"></select></label>
+    <label class="wide">Art<select name="art"></select></label>
+    <p class="note wide" id="docfix-art"></p>
+  </form>
+  <div class="dlg-actions"><button id="docfix-close">Abbrechen</button><button id="docfix-save" class="primary">Speichern</button></div>
+</dialog>
+<dialog id="taskedit">
+  <h2>Aufgabe bearbeiten</h2>
+  <form class="form" id="taskedit-form">
+    <label class="wide">Titel<input name="titel" required maxlength="200"></label>
+    <label>Fällig am<input name="faellig" type="date"></label>
+    <label>Geplant für<input name="geplant" type="date"></label>
+    <label class="wide">Wiederholung<select name="wiederholung"><option value="">einmalig</option><option value="woechentlich">jede Woche</option><option value="monatlich">jeden Monat</option><option value="vierteljaehrlich">jedes Vierteljahr</option><option value="jaehrlich">jedes Jahr</option></select></label>
+    <label class="wide">Notiz<input name="notiz" maxlength="2000"></label>
+    <label class="wide"><span id="taskedit-threads">Vorgang</span><input name="vorgang" list="vorgaenge" maxlength="80" placeholder="bestehenden wählen oder neuen Namen eingeben"></label>
+  </form>
+  <div class="dlg-actions"><button id="taskedit-close">Abbrechen</button><button id="taskedit-save" class="primary">Speichern</button></div>
+</dialog>
+<dialog id="send">
+  <h2>Diese E-Mail senden?</h2>
+  <p>Sie geht sofort raus und lässt sich nicht zurückholen.</p>
+  <dl class="mail"><dt>Von</dt><dd id="send-from"></dd><dt>An</dt><dd id="send-to"></dd><dt>Betreff</dt><dd id="send-subject"></dd></dl>
+  <pre id="send-text"></pre>
+  <p id="send-warn" class="warn" hidden></p>
+  <div class="dlg-actions">
+    <button id="send-close">Abbrechen</button>
+    <button id="send-go" class="primary">Jetzt senden</button>
+  </div>
+</dialog>
+<dialog id="account">
+  <h2 id="account-head">Konto</h2>
+  <p id="account-hint"></p>
+  <form class="form" id="account-form"></form>
+  <div class="dlg-actions">
+    <button id="account-close">Abbrechen</button>
+    <button id="account-save" class="primary">Speichern und prüfen</button>
+  </div>
+</dialog>
+<dialog id="contract">
+  <h2 id="contract-head">Vertrag</h2>
+  <p>Trag ein, was du weißt. Ohne Laufzeitende gibt es keine Erinnerung an die Kündigungsfrist.</p>
+  <form class="form" id="contract-form">
+    <label class="wide">Name<input name="name" required></label>
+    <label>Anbieter<input name="anbieter"></label>
+    <label>Art<select name="art"><option value="abo">Abo</option><option value="mitgliedschaft">Mitgliedschaft</option>
+      <option value="versicherung">Versicherung</option><option value="vertrag">Vertrag</option></select></label>
+    <label class="wide">Zahlung<select name="richtung"><option value="ausgabe">Ich zahle (Ausgabe)</option>
+      <option value="einnahme">Ich bekomme (Einnahme, z. B. Miete von meinem Mieter)</option></select></label>
+    <label>Betrag in Euro<input name="betrag_eur" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    <label>Abrechnung<select name="turnus"><option value="">unbekannt</option><option value="monatlich">monatlich</option>
+      <option value="vierteljaehrlich">vierteljährlich</option><option value="halbjaehrlich">halbjährlich</option>
+      <option value="jaehrlich">jährlich</option></select></label>
+    <label>Läuft bis<input name="laufzeit_ende" type="date"></label>
+    <label>Verlängert sich um (Monate)<input name="verlaengerung_monate" type="number" min="0" max="60"></label>
+    <label>Kündigungsfrist<input name="frist_wert" type="number" min="0" max="365"></label>
+    <label>Einheit<select name="frist_einheit"><option value="monate">Monate</option><option value="wochen">Wochen</option>
+      <option value="tage">Tage</option></select></label>
+    <label>Kunden- oder Mitgliedsnummer<input name="kundennummer"></label>
+    <label>E-Mail für Kündigungen<input name="kontakt" type="email"></label>
+    <label class="wide">Abgerechnet über (Konto)<input name="konto" list="konten" placeholder="z. B. Google Play, name@gmail.com"></label>
+    <label class="wide">Vorgang (optional)<input name="vorgang" list="vorgaenge" placeholder="z. B. Mietwohnung"></label>
+    <datalist id="konten"></datalist>
+  </form>
+  <div class="dlg-actions">
+    <button id="contract-close">Abbrechen</button>
+    <button id="contract-save" class="primary">Speichern</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" hidden><span id="toast-text"></span><button id="toast-undo">Rückgängig</button></div>
+
+<!-- Reihenfolge wie aufgefuehrt: Die Skripte teilen sich einen Namensraum, start.js startet die Seite. -->
+<script src="/web/basis.js"></script>
+<script src="/web/eingang.js"></script>
+<script src="/web/aufgaben.js"></script>
+<script src="/web/chat.js"></script>
+<script src="/web/heute.js"></script>
+<script src="/web/suche.js"></script>
+<script src="/web/kalender.js"></script>
+<script src="/web/graph.js"></script>
+<script src="/web/artefakt.js"></script>
+<script src="/web/ablage.js"></script>
+<script src="/web/vorgaenge.js"></script>
+<script src="/web/notizen.js"></script>
+<script src="/web/zahlungen.js"></script>
+<script src="/web/vertraege.js"></script>
+<script src="/web/steuer.js"></script>
+<script src="/web/konten.js"></script>
+<script src="/web/karte.js"></script>
+<script src="/web/blatt.js"></script>
+<script src="/web/import.js"></script>
+<script src="/web/start.js"></script>
+</body>
+</html>

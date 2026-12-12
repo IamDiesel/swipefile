@@ -1,0 +1,9 @@
+{
+  "name": "splitwise",
+  "title": "Splitwise",
+  "description": "Traegt Zahlungen, die du zum Teilen freigibst, als Ausgabe in Splitwise ein",
+  "kind": "quelle",
+  "permissions": ["lesen", "ausgaben-anlegen"],
+  "data_class": "local_only",
+  "enabled": true
+}

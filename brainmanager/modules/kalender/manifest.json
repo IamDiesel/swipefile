@@ -1,0 +1,9 @@
+{
+  "name": "kalender",
+  "title": "Kalender",
+  "description": "Traegt Termine per CalDAV ein und liest kommende Termine",
+  "kind": "quelle",
+  "permissions": ["lesen", "termine-anlegen"],
+  "data_class": "local_only",
+  "enabled": true
+}

@@ -1,0 +1,28 @@
+/* Notizen an Vorgaengen (Editor, gesetzter Text) und die Liste der Gespraeche am Vorgang. Wird nach app.css geladen. */
+.note-text { font-size:14.5px; line-height:1.5; margin:4px 0 2px; overflow-wrap:anywhere; }
+.note-text p { margin:0 0 6px; } .note-text h4 { margin:8px 0 4px; font-size:15.5px; } .note-text h5 { margin:8px 0 4px; font-size:14.5px; }
+.note-text ul, .note-text ol { margin:0 0 6px; padding-left:22px; } .note-text li { margin:1px 0; }
+.note-text li.todo { list-style:none; margin-left:-22px; } .note-text li.todo .tick { display:inline-block; width:22px; } .note-text li.done { color:var(--muted); text-decoration:line-through; }
+.note-text code { font:13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background:var(--field); border-radius:5px; padding:1px 5px; }
+.note-text a { color:var(--email); } .item .note-text b { display:inline; font-weight:700; }
+.addr.ref { color:var(--email); border-color:color-mix(in srgb, var(--email) 40%, transparent); }
+.item.note-item .note-text { max-height:11.5em; overflow:hidden; -webkit-mask-image:linear-gradient(#000 82%, transparent); mask-image:linear-gradient(#000 82%, transparent); }
+/* der Editor im Blatt */
+#sheet-body > input[maxlength="200"] { width:100%; font:inherit; font-size:18px; font-weight:650; border:0; border-bottom:1px solid var(--line); background:none; color:inherit; padding:6px 2px 8px; outline:0; }
+#sheet-body > input[maxlength="200"]:focus { border-color:var(--email); }
+.note-meta { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin:10px 0 8px; } .note-meta .note { margin:0; padding:0; }
+.note-meta select, .note-meta input { font:inherit; font-size:14px; border:1px solid var(--line); border-radius:10px; background:var(--field); color:inherit; padding:6px 10px; }
+.note-tools { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 6px; } .note-tools .grow { flex:1; }
+.note-tools button { font:inherit; font-size:13px; font-weight:600; border:1px solid var(--line); border-radius:999px; background:none; color:inherit; padding:5px 12px; }
+.note-tools button:hover, .note-tools button[aria-pressed=true] { background:var(--field); }
+.note-edit { width:100%; min-height:260px; resize:vertical; font:inherit; font-size:15px; line-height:1.5; border:1px solid var(--line); border-radius:14px; background:var(--field); color:inherit; padding:12px 14px; outline:0; }
+.note-edit:focus { border-color:var(--email); }
+.note-preview { min-height:260px; border:1px solid var(--line); border-radius:14px; padding:12px 14px; } .note-preview[hidden], .note-find[hidden] { display:none; }
+.note-find { border:1px solid var(--line); border-radius:14px; padding:10px; margin:0 0 8px; display:grid; gap:8px; }
+.note-find input { width:100%; font:inherit; border:1px solid var(--line); border-radius:10px; background:var(--field); color:inherit; padding:8px 10px; }
+.note-hits { max-height:240px; overflow-y:auto; } .note-hits .call.stack:last-child { margin-bottom:0; } .note-hits .note { margin:0; padding:0; }
+.row.note-acts { margin:12px 0 4px; padding:0; max-width:none; }
+/* am Vorgang: Notiz schreiben, Gespraech beginnen, gespeicherte Gespraeche */
+.row.thread-acts > button { flex:0 1 auto; }
+.talk-list:empty { display:none; } .talk-list { margin:6px 0 4px; } .talk-list b a { color:inherit; text-decoration:none; } .talk-list small a { font-weight:600; }
+.task-more .note-text { font-size:13.5px; }

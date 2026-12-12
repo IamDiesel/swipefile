@@ -1,0 +1,35 @@
+[project]
+name = "brainmanager"
+version = "0.1.0"
+description = "Second Brain mit lokaler KI und Claude-Schnittstelle"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "pypdf>=5",
+    "pillow>=10",
+    "pypdfium2>=4.30",   # Seiten eines Briefs als Bild fuer ein Modell, das sehen kann (core/seiten.py)
+    "psycopg[binary]>=3.2",
+    "python-multipart>=0.0.9",
+    "cryptography>=42",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+# alles fuer scripts/pruefen.py --browser; danach einmal: playwright install chromium
+test = ["pytest>=8", "playwright>=1.48"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["brainmanager*"]
+
+[tool.setuptools.package-data]
+brainmanager = ["modules/*/manifest.json", "web/*.html", "web/*.js", "web/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,9 @@
+{
+  "name": "briefe",
+  "title": "Briefe",
+  "description": "Stapel-Scan vom Einzug, Trennung durch KI, Archiv in Paperless-ngx",
+  "kind": "quelle",
+  "permissions": ["lesen", "metadaten-schreiben"],
+  "data_class": "local_only",
+  "enabled": true
+}

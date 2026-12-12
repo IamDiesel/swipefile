@@ -1,0 +1,3 @@
+# Das Abbild braucht nur die Paketliste. Alles andere (auch .env) bleibt draussen.
+*
+!pyproject.toml
